@@ -985,10 +985,10 @@ export default function Base44ProposalPage() {
                   </p>
                 <a href="https://michellescomputer.com" className="block overflow-hidden rounded-2xl focus-visible:ring-2 focus-visible:ring-white" aria-label="Explore Michelle’s Computer">
                     <img
-                      src="https://s.wordpress.com/mshots/v1/https%3A%2F%2Fmichellescomputer.com%2F?w=1200&amp;h=800"
-                      alt="A preview of the homepage of Michelle’s Computer"
+                      src="/begin/michelles-computer-home.webp"
+                      alt="Michelle’s Computer homepage with a denim desktop, welcome window, and illustrated envelope"
                       width={1200}
-                      height={800}
+                      height={677}
                       loading="lazy"
                       className="h-auto w-full"
                     />
