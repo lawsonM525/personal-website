@@ -5,7 +5,7 @@ import { Mouse_Memoirs } from "next/font/google";
 import { ChalkTrail } from "../cursor/chalk-trail";
 import { ProposalSectionNav } from "../cursor/proposal-section-nav";
 import { PlayableReelCard } from "../cursor/playable-reel-card";
-import { WhyMichelleStepRail } from "../cursor/why-michelle-step-rail";
+import { WhyMichelleStepRail } from "./why-michelle-step-rail";
 import { featuredReelSections, type FeaturedReel } from "../cursor/reels";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -973,9 +973,9 @@ export default function Base44ProposalPage() {
               
             </div>
 
-                <aside className="space-y-4 py-10" aria-labelledby="website-bonus">
+                <aside id="why-michelle-point-4" className="space-y-6 scroll-mt-24 py-12" aria-labelledby="website-bonus">
                   <h3 id="website-bonus" className={`${mouseMemoirs.className} text-4xl leading-none text-white sm:text-5xl`}>
-                    Bonus: My audience loves my website
+                    I already make websites my audience loves
                   </h3>
                   <p className="max-w-2xl text-xl leading-9 text-white/75 sm:text-2xl">
                     People in my audience often tell me how beautiful they think{" "}
@@ -983,6 +983,16 @@ export default function Base44ProposalPage() {
                     That’s why I want to make this series. I want to teach them how to make a website
                     they find beautiful, in their own style. We’ll use Base44 for every build.
                   </p>
+                <a href="https://michellescomputer.com" className="block overflow-hidden rounded-2xl focus-visible:ring-2 focus-visible:ring-white" aria-label="Explore Michelle’s Computer">
+                    <img
+                      src="https://s.wordpress.com/mshots/v1/https%3A%2F%2Fmichellescomputer.com%2F?w=1200&amp;h=800"
+                      alt="A preview of the homepage of Michelle’s Computer"
+                      width={1200}
+                      height={800}
+                      loading="lazy"
+                      className="h-auto w-full"
+                    />
+                  </a>
                 </aside>
 
               </div>
