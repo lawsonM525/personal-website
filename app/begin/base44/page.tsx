@@ -24,7 +24,8 @@ export const metadata: Metadata = {
 };
 
 const sections = [
-  { id: "introduction", label: "The philosophy" },
+  { id: "introduction", label: "Introduction" },
+  { id: "philosophy", label: "The philosophy" },
   { id: "series", label: "10 principles" },
   { id: "base44", label: "Beautiful by default" },
   { id: "lets-talk", label: "Let’s talk" },
@@ -117,6 +118,33 @@ const whyMichelleProof = [
   },
 ];
 
+const proofReels = [
+  {
+    title: "How to vibe code properly",
+    instagramUrl: "https://www.instagram.com/reel/DSm0pFcFXkc/",
+    posterSrc: "/begin/reels/posters/how-to-vibe-code-properly.jpg",
+    views: "484K views",
+    likes: "26K likes",
+    saves: "30.6K saves",
+  },
+  {
+    title: "Build a predictive model for the NFL",
+    instagramUrl: "https://www.instagram.com/reel/DRc05k3Epk3/",
+    posterSrc: "/begin/reels/posters/nfl-predictive-model.jpg",
+    views: "415K views",
+    likes: "25K likes",
+    saves: "10.4K saves",
+  },
+  {
+    title: "How to add sign in to apps",
+    instagramUrl: "https://www.instagram.com/reel/DZbAJwuB5_I/",
+    posterSrc: "/begin/reels/posters/clerk-sign-in.jpg",
+    views: "36.8K views",
+    likes: "2.2K likes",
+    saves: "1.5K saves",
+  },
+];
+
 const contactHref = `mailto:team@michellescomputer.com,michelle@michellescomputer.com,mona@michellescomputer.com?subject=${encodeURIComponent(
   "Base44 × Michelle — The Ethics of Web Aesthetics",
 )}&body=${encodeURIComponent(
@@ -200,6 +228,132 @@ export default function Base44ProposalPage() {
 
       <section
         id="introduction"
+        className="scroll-mt-20 bg-black px-6 py-20 sm:px-10 lg:px-16 lg:py-28"
+      >
+        <div className="mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <div className="relative mx-auto w-full max-w-md lg:max-w-none">
+            <div
+              className="aspect-[4/5] overflow-hidden"
+              style={{
+                WebkitMaskImage: "url('/begin/michelle-blob-mask.svg')",
+                maskImage: "url('/begin/michelle-blob-mask.svg')",
+                WebkitMaskPosition: "center",
+                maskPosition: "center",
+                WebkitMaskRepeat: "no-repeat",
+                maskRepeat: "no-repeat",
+                WebkitMaskSize: "100% 100%",
+                maskSize: "100% 100%",
+              }}
+            >
+              <Image
+                src="/begin/michelle-portrait.jpeg"
+                alt="Michelle Lawson"
+                width={768}
+                height={1024}
+                className="h-full w-full object-cover"
+                sizes="(min-width: 1024px) 430px, (min-width: 640px) 448px, calc(100vw - 48px)"
+              />
+            </div>
+          </div>
+
+          <div className="space-y-9">
+            <div className="space-y-5">
+              <ChalkHeading>Hi, I’m Michelle.</ChalkHeading>
+              <p className="max-w-2xl text-xl leading-9 text-white/75 sm:text-2xl">
+                I help people pursue the projects, careers, and subjects they’ve always been curious about. I make learning fun and give them the knowledge and resources to bring their biggest ideas to life.
+              </p>
+            </div>
+
+            <div className="grid gap-8 border-y border-white/20 py-7 sm:grid-cols-3 sm:gap-5">
+              <div>
+                <p className={`${mouseMemoirs.className} text-5xl sm:text-6xl`}>
+                  250K+
+                </p>
+                <p className="mt-1 text-base text-white/62">
+                  followers across platforms
+                </p>
+              </div>
+              <div>
+                <p className={`${mouseMemoirs.className} text-5xl sm:text-6xl`}>
+                  Millions
+                </p>
+                <p className="mt-1 text-base text-white/62">of video views</p>
+              </div>
+              <div>
+                <p className={`${mouseMemoirs.className} text-5xl sm:text-6xl`}>
+                  11%
+                </p>
+                <p className="mt-1 text-base text-white/62">
+                  Instagram engagement by reach
+                </p>
+              </div>
+            </div>
+
+            <p className="text-xl leading-8 text-white/75">
+              I’ll publish the series across{" "}
+              <a
+                href="https://www.instagram.com/michellescomputer/"
+                target="_blank"
+                rel="noreferrer"
+                className="underline decoration-white/40 underline-offset-4 hover:decoration-white"
+              >
+                Instagram
+              </a>
+              ,{" "}
+              <a
+                href="https://www.tiktok.com/@michellexcomputer"
+                target="_blank"
+                rel="noreferrer"
+                className="underline decoration-white/40 underline-offset-4 hover:decoration-white"
+              >
+                TikTok
+              </a>
+              ,{" "}
+              <a
+                href="https://www.youtube.com/@michellescomputer"
+                target="_blank"
+                rel="noreferrer"
+                className="underline decoration-white/40 underline-offset-4 hover:decoration-white"
+              >
+                YouTube Shorts
+              </a>, and{" "}
+              <a href="https://www.linkedin.com/in/michelle-o-lawson/" className="underline decoration-white/40 underline-offset-4" target="_blank" rel="noreferrer">LinkedIn</a>.
+            </p>
+
+            <div className="grid gap-4 sm:grid-cols-3">
+              {proofReels.map((reel) => (
+                <a
+                  key={reel.title}
+                  href={reel.instagramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Watch ${reel.title} on Instagram`}
+                  className="group relative block aspect-[9/16] overflow-hidden rounded-2xl bg-zinc-950 outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                  <Image
+                    src={reel.posterSrc}
+                    alt=""
+                    fill
+                    className="object-cover transition duration-500 group-hover:scale-[1.03]"
+                    sizes="(min-width: 640px) 25vw, calc(100vw - 48px)"
+                  />
+                  <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black via-black/80 to-transparent p-4 pt-16">
+                    <span className={`${mouseMemoirs.className} block text-2xl leading-none`}>
+                      {reel.title}
+                    </span>
+                    <span className="mt-2 block text-xs font-semibold uppercase tracking-[0.08em] text-white/68">
+                      {reel.views} · {reel.likes}
+                    </span>
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        id="philosophy"
         className="scroll-mt-20 bg-black px-6 py-24 sm:px-10 lg:px-16 lg:py-36"
       >
         <div className="mx-auto grid max-w-6xl gap-10 border-y border-white/25 py-10 sm:py-14 lg:grid-cols-[0.55fr_1.45fr] lg:gap-20 lg:py-20">
