@@ -168,6 +168,40 @@ function ReelProofRow({ reels }: { reels: FeaturedReel[] }) {
   );
 }
 
+const chalkNumerals: Record<number, string> = {
+  5: "M39 20 Q31 19 25 21 L23 31 Q30 27 36 31 C46 39 32 51 23 43",
+  6: "M38 19 Q25 24 24 37 C23 52 42 46 39 36 Q37 28 25 34",
+  7: "M22 22 Q30 20 41 21 Q34 32 29 46",
+  8: "M31 32 C16 24 28 16 36 21 Q44 26 31 32 C13 41 30 52 38 43 Q44 37 31 32",
+  9: "M39 30 C37 17 23 19 24 29 Q27 40 38 30 Q37 40 28 47",
+  10: "M17 27 L23 21 L22 44 M39 21 C28 20 26 45 36 45 C47 45 50 21 39 21",
+};
+
+function EpisodeNumber({ number }: { number: number }) {
+  const label = `Episode ${number}`;
+  const size = "h-14 w-14 shrink-0 sm:h-16 sm:w-16";
+  if (number <= 4) {
+    return <Image src={`/begin/chalk-numbers/chalk-circled-${number}.png`} alt={label} width={64} height={64} className={size} />;
+  }
+  const texture = `chalk-grain-${number}`;
+  return (
+    <svg viewBox="0 0 64 64" role="img" aria-label={label} className={size}>
+      <defs>
+        <filter id={texture} x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" result="grain" />
+          <feDisplacementMap in="SourceGraphic" in2="grain" scale="2" result="stroke" />
+          <feColorMatrix in="grain" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  3 0 0 0 -1" />
+          <feComposite in="stroke" operator="in" />
+        </filter>
+      </defs>
+      <g fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" filter={`url(#${texture})`}>
+        <path d="M35 5 C18 3 5 16 5 33 C4 50 18 60 34 59 C50 58 59 46 59 30 C58 16 49 6 33 5" />
+        <path d={chalkNumerals[number]} />
+      </g>
+    </svg>
+  );
+}
+
 function ChalkHeading({ children }: { children: ReactNode }) {
   return (
     <h2
@@ -436,7 +470,7 @@ export default function Base44ProposalPage() {
               aria-hidden="true"
               className="absolute right-0 top-0 h-12 w-12 rotate-12 opacity-55 sm:right-3 sm:top-2 sm:h-16 sm:w-16 lg:right-8"
             />
-            <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-white/55 sm:text-sm">
+            <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-white sm:text-sm">
               THE PRINCIPLES OF WEB AESTHETICS · BASE44 × MICHELLE LAWSON
             </p>
             <h1
@@ -449,7 +483,7 @@ export default function Base44ProposalPage() {
               episode builds an example Base44 site people can learn from and
               recreate in their own way.
             </p>
-            <p className="mt-6 text-xs font-bold uppercase tracking-[0.18em] text-white/55 sm:mt-7 sm:text-sm">
+            <p className="mt-6 text-xs font-bold uppercase tracking-[0.18em] text-white sm:mt-7 sm:text-sm">
               BEAUTIFUL BY DEFAULT · YOURS BY DESIGN
             </p>
             <a
@@ -508,7 +542,7 @@ export default function Base44ProposalPage() {
               </p>
             </div>
 
-            <div className="grid gap-8 border-y border-white/20 py-7 sm:grid-cols-3 sm:gap-5">
+            <div className="grid gap-8 py-7 sm:grid-cols-3 sm:gap-5">
               <div>
                 <p className={`${mouseMemoirs.className} text-5xl sm:text-6xl`}>
                   300K+
@@ -600,10 +634,7 @@ export default function Base44ProposalPage() {
         id="philosophy"
         className="scroll-mt-20 bg-black px-6 py-24 sm:px-10 lg:px-16 lg:py-36"
       >
-        <div className="mx-auto grid max-w-6xl gap-10 border-y border-white/25 py-10 sm:py-14 lg:grid-cols-[0.55fr_1.45fr] lg:gap-20 lg:py-20">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-white/52">
-            The question
-          </p>
+        <div className="mx-auto max-w-4xl">
           <div className="space-y-8">
             <ChalkHeading>What makes beauty feel like beauty?</ChalkHeading>
             <div className="max-w-4xl space-y-6 text-xl leading-8 text-white/75 sm:text-2xl sm:leading-9">
@@ -632,9 +663,6 @@ export default function Base44ProposalPage() {
       >
         <div className="mx-auto max-w-6xl">
           <div className="max-w-4xl space-y-6">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-white/52">
-              The proposal
-            </p>
             <ChalkHeading>10 posts. 10 sites.</ChalkHeading>
             <p className="max-w-3xl text-xl leading-8 text-white/72 sm:text-2xl sm:leading-9">
               Every episode starts with a question about design, then answers
@@ -648,19 +676,14 @@ export default function Base44ProposalPage() {
             </p>
           </div>
 
-          <div className="mt-16 border-t border-white/28">
+          <div className="mt-16">
             {episodes.map((episode) => (
               <article
                 key={episode.number}
-                className="grid gap-6 border-b border-white/28 py-9 sm:py-11 lg:grid-cols-[5rem_minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-10 lg:py-12"
+                className="grid gap-6 py-9 sm:py-11 lg:grid-cols-[5rem_minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-10 lg:py-12"
               >
-                <p className={`${mouseMemoirs.className} text-5xl leading-none text-white/48 sm:text-6xl`}>
-                  {episode.number}
-                </p>
+                <EpisodeNumber number={Number(episode.number)} />
                 <div className="space-y-4">
-                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-white/48">
-                    The principle
-                  </p>
                   <h3 className={`${mouseMemoirs.className} text-4xl leading-[0.98] text-white sm:text-5xl`}>
                     {episode.principle}
                   </h3>
@@ -668,10 +691,7 @@ export default function Base44ProposalPage() {
                     {episode.question}
                   </p>
                 </div>
-                <div className="space-y-3 lg:pt-8">
-                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-white/48">
-                    The Base44 example
-                  </p>
+                <div className="lg:self-center">
                   <p className="max-w-2xl text-lg leading-7 text-white/68 sm:text-xl sm:leading-8">
                     {episode.build}
                   </p>
@@ -689,11 +709,8 @@ export default function Base44ProposalPage() {
       </section>
 
       <section id="base44" className="scroll-mt-20 bg-black px-6 py-16 sm:px-10 lg:px-16 lg:py-24">
-        <div className="mx-auto grid max-w-6xl gap-14 border-y border-white/25 py-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20 lg:py-16">
+        <div className="mx-auto grid max-w-6xl gap-14 py-12 lg:grid-cols-[0.75fr_1.25fr] lg:gap-20 lg:py-16">
           <div className="space-y-5">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-white/52">
-              Why this works for Base44
-            </p>
             <ChalkHeading>Beautiful by default. Yours by design.</ChalkHeading>
           </div>
           <div className="space-y-8 text-xl leading-8 text-white/72 sm:text-2xl sm:leading-9">
@@ -708,7 +725,7 @@ export default function Base44ProposalPage() {
               each one, and use those ideas as a starting point for a site
               that feels like them.
             </p>
-            <ul className="space-y-4 border-l-2 border-white/50 pl-6 text-lg leading-8 text-white/78 sm:text-xl">
+            <ul className="space-y-4 pl-6 text-lg leading-8 text-white/78 sm:text-xl">
               <li>10 short-form educational posts</li>
               <li>10 original websites built with Base44</li>
               <li>A distinct design principle and hook for every episode</li>
@@ -955,7 +972,7 @@ export default function Base44ProposalPage() {
         id="lets-talk"
         className="scroll-mt-20 bg-black px-6 pb-20 pt-12 sm:px-10 lg:px-16 lg:pb-28"
       >
-        <div className="mx-auto max-w-6xl border-t border-white/25 pt-12 sm:pt-16">
+        <div className="mx-auto max-w-6xl pt-12 sm:pt-16">
           <p
             className={`${mouseMemoirs.className} text-6xl leading-none text-white sm:text-8xl`}
           >
