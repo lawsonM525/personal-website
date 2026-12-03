@@ -39,7 +39,7 @@ const episodes = [
     number: "01",
     principle: "Coherence, with room for variety",
     question: "How can a website feel like one whole while each part still has its own character?",
-    build: "A neighborhood bookstore where the homepage, staff picks, events, and reading lists feel related without looking repetitive.",
+    build: "My neighborhood bookstore, Christopher’s Books, has a simple website. For the first episode, I’d probably sketch out a redesign in Base44. I’d give staff picks the feel of handwritten shelf notes and events the feel of window posters, then use the same lettering and colors to make both feel like the same shop.",
   },
   {
     number: "02",
@@ -693,7 +693,7 @@ export default function Base44ProposalPage() {
                 </div>
                 <div className="lg:self-center">
                   <p className="max-w-2xl text-lg leading-7 text-white/68 sm:text-xl sm:leading-8">
-                    {episode.build}
+                    {episode.number === "01" ? <>{episode.build.split("Christopher’s Books")[0]}<a href="https://christophersbooks.com" className="underline underline-offset-4">Christopher’s Books</a>{episode.build.split("Christopher’s Books")[1]}</> : episode.build}
                   </p>
                 </div>
               </article>
