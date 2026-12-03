@@ -540,12 +540,6 @@ export default function Base44ProposalPage() {
               <p className="max-w-2xl text-xl leading-9 text-white/75 sm:text-2xl">
                 I help people pursue the projects, careers, and subjects they’ve always been curious about. I make learning fun and give them the knowledge and resources to bring their biggest ideas to life.
               </p>
-              <p className="max-w-2xl text-xl leading-9 text-white/75 sm:text-2xl">
-                People in my audience often tell me how beautiful they think{" "}
-                <a href="https://michellescomputer.com" className="underline decoration-white/40 underline-offset-4">my website</a> is.
-                That’s why I want to make this series. I want to teach them how to make a website
-                they find beautiful, in their own style. We’ll use Base44 for every build.
-              </p>
             </div>
 
             <div className="grid gap-8 py-7 sm:grid-cols-3 sm:gap-5">
@@ -978,6 +972,18 @@ export default function Base44ProposalPage() {
               <ReelProofRow reels={cursorBuildProofReels} />
               
             </div>
+
+                <aside className="space-y-4 py-10" aria-labelledby="website-bonus">
+                  <h3 id="website-bonus" className={`${mouseMemoirs.className} text-4xl leading-none text-white sm:text-5xl`}>
+                    Bonus: My audience loves my website
+                  </h3>
+                  <p className="max-w-2xl text-xl leading-9 text-white/75 sm:text-2xl">
+                    People in my audience often tell me how beautiful they think{" "}
+                    <a href="https://michellescomputer.com" className="underline decoration-white/40 underline-offset-4">my website</a> is.
+                    That’s why I want to make this series. I want to teach them how to make a website
+                    they find beautiful, in their own style. We’ll use Base44 for every build.
+                  </p>
+                </aside>
 
               </div>
             </div>
