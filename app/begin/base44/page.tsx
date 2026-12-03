@@ -155,38 +155,35 @@ export default function Base44ProposalPage() {
         `}
       </style>
 
-      <section className="relative min-h-[calc(100vh-4rem)] bg-black px-6 py-8 sm:px-10 lg:px-16">
-        <div className="mx-auto flex min-h-[calc(100vh-8rem)] max-w-6xl flex-col justify-start">
-          <div className="relative mx-auto flex max-w-5xl flex-1 flex-col items-center justify-start pb-28 pt-16 text-center sm:pt-20 lg:pt-24">
+      <section className="relative grid min-h-[calc(100svh-4rem)] place-items-center overflow-hidden bg-black px-6 pb-16 pt-8 sm:px-10 lg:px-16">
+        <div className="mx-auto w-full max-w-6xl">
+          <div className="relative mx-auto flex max-w-6xl flex-col items-center text-center">
             <Image
               src="/begin/chalk-heart.png"
               alt=""
               width={220}
               height={220}
               aria-hidden="true"
-              className="absolute right-2 top-20 h-16 w-16 rotate-12 opacity-55 sm:-right-8 sm:top-14 sm:h-24 sm:w-24 lg:-right-12 lg:h-28 lg:w-28"
+              className="absolute right-0 top-0 h-12 w-12 rotate-12 opacity-55 sm:right-3 sm:top-2 sm:h-16 sm:w-16 lg:right-8"
             />
-            <p className="mb-7 text-sm font-bold uppercase tracking-[0.2em] text-white/55">
+            <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-white/55 sm:text-sm">
               A creator education series · Base44 × Michelle Lawson
             </p>
             <h1
-              className={`${mouseMemoirs.className} relative max-w-5xl text-6xl font-normal leading-[0.95] sm:text-8xl lg:text-9xl`}
+              className={`${mouseMemoirs.className} relative max-w-6xl text-[clamp(3.5rem,8vw,7.5rem)] font-normal leading-[0.92]`}
             >
               What makes a website beautiful?
             </h1>
-            <p className="mx-auto mt-8 max-w-3xl text-lg leading-8 text-white/76 sm:text-2xl sm:leading-9">
-              I want to find out by making ten of them. Each post explores one
-              design choice, then builds a real website in Base44 that makes
-              the idea visible.
+            <p className="mx-auto mt-6 max-w-2xl text-lg leading-7 text-white/76 sm:mt-7 sm:text-2xl sm:leading-9">
+              A 10-post series exploring the choices that make a website
+              beautiful. Each episode ends with a new Base44 site to explore.
             </p>
-            <p
-              className={`${mouseMemoirs.className} mt-8 max-w-4xl text-3xl leading-tight text-white sm:text-5xl`}
-            >
-              Ten posts. Ten sites. A new way to see the web.
+            <p className="mt-6 text-xs font-bold uppercase tracking-[0.18em] text-white/55 sm:mt-7 sm:text-sm">
+              Ten design choices · Ten original websites
             </p>
             <a
               href="#series"
-              className="mt-12 inline-flex min-h-14 items-center justify-center rounded-full border border-white/40 px-7 py-3 text-lg font-semibold text-white transition hover:border-white hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="mt-7 inline-flex min-h-12 items-center justify-center rounded-full border border-white/40 px-7 py-2.5 text-base font-semibold text-white transition hover:border-white hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:mt-8 sm:min-h-14 sm:text-lg"
             >
               See the series
             </a>
@@ -198,7 +195,7 @@ export default function Base44ProposalPage() {
           width={160}
           height={160}
           aria-hidden="true"
-          className="absolute bottom-4 left-1/2 h-28 w-28 -translate-x-1/2 animate-[begin-arrow-bounce_1.7s_ease-in-out_infinite] opacity-85 sm:bottom-6 sm:h-40 sm:w-40"
+          className="absolute bottom-1 left-1/2 h-12 w-12 -translate-x-1/2 animate-[begin-arrow-bounce_1.7s_ease-in-out_infinite] opacity-60 sm:bottom-2 sm:h-14 sm:w-14"
         />
       </section>
 
