@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     description:
       "A 10-part series teaching the principles of web aesthetics through example Base44 sites people can learn from and recreate in their own way.",
     path: "/begin/base44",
-    imageEyebrow: "BASE44 × MICHELLE LAWSON",
+    images: ["/begin/base44-share.png"],
   }),
   robots: { index: false, follow: false },
 };
@@ -972,7 +972,7 @@ export default function Base44ProposalPage() {
         id="lets-talk"
         className="scroll-mt-20 bg-black px-6 pb-20 pt-12 sm:px-10 lg:px-16 lg:pb-28"
       >
-        <div className="mx-auto max-w-6xl pt-12 sm:pt-16">
+        <div className="mx-auto max-w-6xl pt-12 text-center sm:pt-16">
           <p
             className={`${mouseMemoirs.className} text-6xl leading-none text-white sm:text-8xl`}
           >
@@ -981,7 +981,7 @@ export default function Base44ProposalPage() {
           <div className="pt-8">
             <a
               href={contactHref}
-              className="inline-flex min-h-14 items-center justify-center rounded-full border border-white/45 px-7 py-3 text-lg font-semibold text-white transition hover:border-white hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="inline-flex min-h-20 w-full max-w-sm items-center justify-center rounded-full border border-white/65 px-10 py-5 text-2xl font-semibold text-white transition hover:border-white hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               aria-label="Email the Michelle’s Computer team about the Base44 series"
             >
               Let’s talk about it
