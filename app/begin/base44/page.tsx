@@ -540,27 +540,45 @@ export default function Base44ProposalPage() {
               <p className="max-w-2xl text-xl leading-9 text-white/75 sm:text-2xl">
                 I help people pursue the projects, careers, and subjects they’ve always been curious about. I make learning fun and give them the knowledge and resources to bring their biggest ideas to life.
               </p>
+              <p className="max-w-2xl text-xl leading-9 text-white/75 sm:text-2xl">
+                People in my audience often tell me how beautiful they think{" "}
+                <a href="https://michellescomputer.com" className="underline decoration-white/40 underline-offset-4">my website</a> is.
+                That’s why I want to make this series. I want to teach them how to make a website
+                they find beautiful, in their own style. We’ll use Base44 for every build.
+              </p>
             </div>
 
             <div className="grid gap-8 py-7 sm:grid-cols-3 sm:gap-5">
               <div>
-                <p className={`${mouseMemoirs.className} text-5xl sm:text-6xl`}>
-                  300K+
-                </p>
+                <Image
+                  src="/begin/about-stats/300k.png"
+                  alt="300K+"
+                  width={363}
+                  height={92}
+                  className="h-14 w-auto max-w-full object-contain object-left sm:h-16 lg:h-20"
+                />
                 <p className="mt-1 text-base text-white/62">
                   followers across platforms
                 </p>
               </div>
               <div>
-                <p className={`${mouseMemoirs.className} text-5xl sm:text-6xl`}>
-                  Millions
-                </p>
+                <Image
+                  src="/begin/about-stats/millions.png"
+                  alt="Millions"
+                  width={1682}
+                  height={430}
+                  className="h-14 w-auto max-w-full object-contain object-left sm:h-16 lg:h-20"
+                />
                 <p className="mt-1 text-base text-white/62">of video views</p>
               </div>
               <div>
-                <p className={`${mouseMemoirs.className} text-5xl sm:text-6xl`}>
-                  11%
-                </p>
+                <Image
+                  src="/begin/about-stats/11-percent.png"
+                  alt="11%"
+                  width={1202}
+                  height={673}
+                  className="h-14 w-auto max-w-full object-contain object-left sm:h-16 lg:h-20"
+                />
                 <p className="mt-1 text-base text-white/62">
                   Instagram engagement by reach
                 </p>
