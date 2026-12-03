@@ -16,7 +16,7 @@ const mouseMemoirs = Mouse_Memoirs({
 
 export const metadata: Metadata = {
   ...buildPageMetadata({
-    title: "The Ethics of Web Aesthetics | Base44 × Michelle Lawson",
+    title: "The Principles of Web Aesthetics | Base44 × Michelle Lawson",
     description:
       "A 10-part series teaching the principles of web aesthetics through example Base44 sites people can learn from and recreate in their own way.",
     path: "/begin/base44",
@@ -151,7 +151,7 @@ const proofReels = [
 ];
 
 const contactHref = `mailto:team@michellescomputer.com?cc=michelle@michellescomputer.com&bcc=mona@michellescomputer.com&subject=${encodeURIComponent(
-  "Base44 × Michelle — The Ethics of Web Aesthetics",
+  "Base44 × Michelle — The Principles of Web Aesthetics",
 )}&body=${encodeURIComponent(
   "Hi team, Michelle, and Mona,\n\nI’d love to talk about a 10-part series teaching the principles of web aesthetics through example Base44 sites people can learn from and recreate in their own way.\n\nWhat would be the best next step?\n\nBest,",
 )}`;
@@ -437,7 +437,7 @@ export default function Base44ProposalPage() {
               className="absolute right-0 top-0 h-12 w-12 rotate-12 opacity-55 sm:right-3 sm:top-2 sm:h-16 sm:w-16 lg:right-8"
             />
             <p className="mb-5 text-xs font-bold uppercase tracking-[0.2em] text-white/55 sm:text-sm">
-              THE ETHICS OF WEB AESTHETICS · BASE44 × MICHELLE LAWSON
+              THE PRINCIPLES OF WEB AESTHETICS · BASE44 × MICHELLE LAWSON
             </p>
             <h1
               className={`${mouseMemoirs.className} relative max-w-6xl text-[clamp(3.5rem,8vw,7.5rem)] font-normal leading-[0.92]`}
