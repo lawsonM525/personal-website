@@ -39,7 +39,7 @@ const episodes = [
     number: "01",
     principle: "Coherence, with room for variety",
     question: "How can a website feel like one whole while each part still has its own character?",
-    build: "My neighborhood bookstore, Christopher’s Books, has a simple website. For the first episode, I’d probably sketch out a redesign in Base44. I’d give staff picks the feel of handwritten shelf notes and events the feel of window posters, then use the same lettering and colors to make both feel like the same shop.",
+    build: "My neighborhood bookstore, Christopher’s Books, has a simple website. For the first episode, I’d sketch out a redesign in Base44. I’d give staff picks the feel of handwritten shelf notes and events the feel of window posters, then use the same lettering and colors to make both feel like the same shop.",
   },
   {
     number: "02",
