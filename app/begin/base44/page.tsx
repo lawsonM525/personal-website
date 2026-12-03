@@ -511,7 +511,7 @@ export default function Base44ProposalPage() {
             <div className="grid gap-8 border-y border-white/20 py-7 sm:grid-cols-3 sm:gap-5">
               <div>
                 <p className={`${mouseMemoirs.className} text-5xl sm:text-6xl`}>
-                  250K+
+                  300K+
                 </p>
                 <p className="mt-1 text-base text-white/62">
                   followers across platforms
@@ -867,7 +867,7 @@ export default function Base44ProposalPage() {
                 </h3>
               </div>
               <p className="text-xl leading-8 text-white sm:text-2xl sm:leading-9">
-                250K+ followers across platforms. Millions of video views. An
+                300K+ followers across platforms. Millions of video views. An
                 11% Instagram engagement rate by reach.
               </p>
               <p className="text-xl leading-8 text-white sm:text-2xl sm:leading-9">
