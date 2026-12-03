@@ -397,6 +397,11 @@ export default function Base44ProposalPage() {
               it by building a website in Base44. The site is the example, the
               tutorial, and something viewers can open for themselves.
             </p>
+            <p className="max-w-3xl text-base leading-7 text-white/70">
+              These are rough ideas for how each post could pair one principle of
+              beauty with a Base44 site that shows it in practice. As I research
+              these principles, I may change which examples I build.
+            </p>
           </div>
 
           <div className="mt-16 border-t border-white/28">
