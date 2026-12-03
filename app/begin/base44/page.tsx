@@ -4,7 +4,9 @@ import Image from "next/image";
 import { Mouse_Memoirs } from "next/font/google";
 import { ChalkTrail } from "../cursor/chalk-trail";
 import { ProposalSectionNav } from "../cursor/proposal-section-nav";
-import { featuredReelSections } from "../cursor/reels";
+import { PlayableReelCard } from "../cursor/playable-reel-card";
+import { WhyMichelleStepRail } from "../cursor/why-michelle-step-rail";
+import { featuredReelSections, type FeaturedReel } from "../cursor/reels";
 import { buildPageMetadata } from "@/lib/seo";
 
 const mouseMemoirs = Mouse_Memoirs({
@@ -28,6 +30,7 @@ const sections = [
   { id: "philosophy", label: "The philosophy" },
   { id: "series", label: "10 principles" },
   { id: "base44", label: "Beautiful by default" },
+  { id: "why-michelle", label: "Why Michelle?" },
   { id: "lets-talk", label: "Let’s talk" },
 ];
 
@@ -94,28 +97,30 @@ const episodes = [
   },
 ];
 
-const whyMichelleProof = [
-  {
-    number: "01",
-    title: "I make ambitious ideas feel approachable",
-    lead: "A design principle is easier to understand when you can see it at work.",
-    body: "I teach technical ideas through practical examples people can follow and try. This series uses that same method for aesthetics: explain one idea, make a site that puts it into practice, then let viewers explore the result for themselves.",
-    reel: featuredReelSections[0].reels[0],
-  },
-  {
-    number: "02",
-    title: "I make learning something people want to watch",
-    lead: "The format pairs a real design question with a satisfying build from beginning to end.",
-    body: "My audience responds to ambitious ideas made tangible on camera. A tutorial about contrast becomes a bold film-club site. A lesson about proportion becomes an artist portfolio. Every episode has an idea to learn and a finished experience to explore.",
-    reel: featuredReelSections[1].reels[0],
-  },
-  {
-    number: "03",
-    title: "I know how to turn a build into a reason to try",
-    lead: "The finished Base44 site is part of the lesson, not just the reveal.",
-    body: "Viewers can open each example, study the choices behind it, and recreate the principle in their own way. I bring an audience that already comes to me for useful technology education, across Instagram, TikTok, YouTube, and LinkedIn.",
-    reel: featuredReelSections[2].reels[1],
-  },
+const lovableBuildReel: FeaturedReel = {
+  title: "Three web apps in three days with Lovable",
+  instagramUrl: "https://www.instagram.com/reel/DIbRSBFAjwm/",
+  videoSrc: "/begin/reels/three-web-apps-three-days-lovable.mp4",
+  posterSrc: "/begin/reels/posters/three-web-apps-three-days-lovable.jpg",
+  views: "100K",
+  likes: "2K",
+  saves: "500",
+};
+
+const properVibeCodingReel: FeaturedReel = {
+  title: "The proper way to vibe code",
+  instagramUrl: "https://www.instagram.com/reel/DTr_XbnDNYR/",
+  videoSrc: "/begin/reels/proper-way-to-vibe-code.mp4",
+  posterSrc: "/begin/reels/posters/proper-way-to-vibe-code.jpg",
+  views: "250K",
+  likes: "17.5K",
+  saves: "8.9K",
+};
+
+const cursorBuildProofReels = [
+  lovableBuildReel,
+  featuredReelSections[2].reels[0],
+  properVibeCodingReel,
 ];
 
 const proofReels = [
@@ -145,11 +150,23 @@ const proofReels = [
   },
 ];
 
-const contactHref = `mailto:team@michellescomputer.com,michelle@michellescomputer.com,mona@michellescomputer.com?subject=${encodeURIComponent(
+const contactHref = `mailto:team@michellescomputer.com?cc=michelle@michellescomputer.com&bcc=mona@michellescomputer.com&subject=${encodeURIComponent(
   "Base44 × Michelle — The Ethics of Web Aesthetics",
 )}&body=${encodeURIComponent(
   "Hi team, Michelle, and Mona,\n\nI’d love to talk about a 10-part series teaching the principles of web aesthetics through example Base44 sites people can learn from and recreate in their own way.\n\nWhat would be the best next step?\n\nBest,",
 )}`;
+
+function ReelProofRow({ reels }: { reels: FeaturedReel[] }) {
+  return (
+    <div className="begin-mobile-carousel grid gap-5 pt-3 sm:grid-cols-3" role="region" aria-label="Featured videos" tabIndex={0}>
+      {reels.map((reel) => (
+        <div key={reel.title} className="begin-mobile-carousel-card group relative aspect-[9/16] w-full overflow-hidden rounded-[1.35rem] bg-zinc-950">
+          <PlayableReelCard reel={reel} />
+        </div>
+      ))}
+    </div>
+  );
+}
 
 function ChalkHeading({ children }: { children: ReactNode }) {
   return (
@@ -174,6 +191,233 @@ export default function Base44ProposalPage() {
       />
       <style>
         {`
+          .begin-why-michelle-sticky .begin-codex-pet-lane {
+            width: 100%;
+            min-width: 0;
+            flex: none;
+          }
+
+          @keyframes begin-why-michelle-story-focus {
+            0%, 100% {
+              opacity: 0.12;
+              filter: blur(7px);
+              transform: translateY(3rem) scale(0.975);
+            }
+            28%, 72% {
+              opacity: 1;
+              filter: blur(0);
+              transform: translateY(0) scale(1);
+            }
+          }
+
+          @keyframes begin-codex-travel {
+            0% {
+              left: 0;
+              opacity: 0;
+            }
+            3%, 55% {
+              opacity: 1;
+            }
+            58%, 90% {
+              left: calc(100% - var(--mia-w));
+              opacity: 1;
+            }
+            96% {
+              left: calc(100% - var(--mia-w));
+              opacity: 0;
+            }
+            100% {
+              left: 0;
+              opacity: 0;
+            }
+          }
+
+          @keyframes begin-mia-loop {
+            0%, 7% {
+              background-position: 0 calc(var(--mia-h) * -1);
+              transform: translateY(0);
+            }
+            8%, 14% {
+              background-position: calc(var(--mia-w) * -1) calc(var(--mia-h) * -1);
+            }
+            15%, 21% {
+              background-position: calc(var(--mia-w) * -2) calc(var(--mia-h) * -1);
+            }
+            22%, 28% {
+              background-position: calc(var(--mia-w) * -3) calc(var(--mia-h) * -1);
+            }
+            29%, 35% {
+              background-position: calc(var(--mia-w) * -4) calc(var(--mia-h) * -1);
+            }
+            36%, 42% {
+              background-position: calc(var(--mia-w) * -5) calc(var(--mia-h) * -1);
+            }
+            43%, 49% {
+              background-position: calc(var(--mia-w) * -6) calc(var(--mia-h) * -1);
+            }
+            50%, 57% {
+              background-position: calc(var(--mia-w) * -7) calc(var(--mia-h) * -1);
+            }
+            58%, 63% {
+              background-position: 0 calc(var(--mia-h) * -3);
+            }
+            64%, 69% {
+              background-position: calc(var(--mia-w) * -1) calc(var(--mia-h) * -3);
+            }
+            70%, 75% {
+              background-position: calc(var(--mia-w) * -2) calc(var(--mia-h) * -3);
+            }
+            76%, 80% {
+              background-position: calc(var(--mia-w) * -3) calc(var(--mia-h) * -3);
+            }
+            81%, 84% {
+              background-position: 0 calc(var(--mia-h) * -4);
+              transform: translateY(0);
+            }
+            85%, 87% {
+              background-position: calc(var(--mia-w) * -1) calc(var(--mia-h) * -4);
+              transform: translateY(-0.45rem);
+            }
+            88%, 90% {
+              background-position: calc(var(--mia-w) * -2) calc(var(--mia-h) * -4);
+              transform: translateY(-0.8rem);
+            }
+            91%, 93% {
+              background-position: calc(var(--mia-w) * -3) calc(var(--mia-h) * -4);
+              transform: translateY(-0.35rem);
+            }
+            94%, 100% {
+              background-position: calc(var(--mia-w) * -6) 0;
+              transform: translateY(0);
+            }
+          }
+
+          @keyframes begin-codex-hover-emote {
+            0%, 100% {
+              background-position: 0 calc(var(--mia-h) * -3);
+              transform: translateY(0);
+            }
+            20% {
+              background-position: calc(var(--mia-w) * -1) calc(var(--mia-h) * -3);
+            }
+            40% {
+              background-position: calc(var(--mia-w) * -2) calc(var(--mia-h) * -3);
+              transform: translateY(-0.15rem);
+            }
+            60% {
+              background-position: calc(var(--mia-w) * -3) calc(var(--mia-h) * -3);
+            }
+            80% {
+              background-position: calc(var(--mia-w) * -4) calc(var(--mia-h) * -3);
+              transform: translateY(0);
+            }
+          }
+
+          .begin-codex-pet-lane {
+            --mia-w: clamp(5rem, 8vw, 6.75rem);
+            --mia-h: calc(var(--mia-w) * 1.083333);
+            position: relative;
+            min-width: 12rem;
+            height: calc(var(--mia-h) + 0.8rem);
+            flex: 1 1 16rem;
+            overflow: hidden;
+          }
+
+          .begin-codex-pet-traveler {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: var(--mia-w);
+            height: var(--mia-h);
+            animation: begin-codex-travel 9s linear infinite;
+          }
+
+          .begin-mia-sprite {
+            width: var(--mia-w);
+            height: var(--mia-h);
+            background-image: url('/begin/codex-default-spritesheet.webp');
+            background-repeat: no-repeat;
+            background-size: calc(var(--mia-w) * 8) calc(var(--mia-h) * 11);
+            background-position: calc(var(--mia-w) * -6) 0;
+            image-rendering: auto;
+            filter: drop-shadow(0 0 18px rgba(255,255,255,0.16));
+            animation: begin-mia-loop 9s steps(1, end) infinite;
+          }
+
+          .begin-mia-sprite-michelle {
+            background-image: url('/begin/mia-spritesheet.webp');
+          }
+
+          .begin-codex-pet-lane:hover .begin-codex-pet-traveler {
+            animation-play-state: paused;
+          }
+
+          .begin-codex-pet-lane:hover .begin-mia-sprite {
+            animation: begin-codex-hover-emote 1.25s steps(1, end) infinite;
+          }
+
+          @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+            @supports (animation-timeline: view()) {
+            .begin-why-michelle-story {
+              animation: begin-why-michelle-story-focus linear both;
+              animation-timeline: view();
+              animation-range: entry 0% exit 100%;
+            }
+            }
+          }
+          @media (max-width: 639px) {
+            .begin-mobile-carousel,
+            .begin-mobile-comment-carousel {
+              display: flex;
+              width: auto;
+              margin-right: -1.5rem;
+              padding-right: 1.5rem;
+              overflow-x: auto;
+              overflow-y: hidden;
+              overscroll-behavior-inline: contain;
+              scroll-snap-type: x mandatory;
+              scrollbar-width: none;
+              -webkit-overflow-scrolling: touch;
+            }
+
+            .begin-mobile-carousel::-webkit-scrollbar,
+            .begin-mobile-comment-carousel::-webkit-scrollbar {
+              display: none;
+            }
+
+            .begin-mobile-carousel-card {
+              width: min(76vw, 18rem) !important;
+              min-width: min(76vw, 18rem);
+              flex: 0 0 min(76vw, 18rem);
+              scroll-snap-align: start;
+            }
+
+            .begin-mobile-swipe-cue {
+              display: block;
+              margin-top: 0.75rem;
+            }
+
+            .begin-mobile-comment-carousel > * {
+              width: min(80vw, 20rem) !important;
+              min-width: min(80vw, 20rem);
+              flex: 0 0 min(80vw, 20rem);
+              scroll-snap-align: start;
+              align-self: flex-start;
+            }
+
+          }
+          @media (prefers-reduced-motion: reduce) {
+            .begin-mia-sprite,
+            .begin-codex-pet-traveler {
+              animation: none;
+            }
+
+            .begin-codex-pet-traveler {
+              left: 0;
+              opacity: 1;
+            }
+
+          }
           @keyframes begin-arrow-bounce {
             0%, 100% { transform: translateX(-50%) translateY(0); }
             50% { transform: translateX(-50%) translateY(12px); }
@@ -481,100 +725,231 @@ export default function Base44ProposalPage() {
         </div>
       </section>
 
-      <section
-        id="why-michelle"
-        className="scroll-mt-20 bg-black px-6 py-20 sm:px-10 lg:px-16 lg:py-28"
-      >
-        <div className="mx-auto grid max-w-6xl items-start gap-10 lg:grid-cols-[19rem_minmax(0,1fr)] lg:gap-16">
-          <aside className="lg:sticky lg:top-24">
-            <p className="mb-5 text-sm font-bold uppercase tracking-[0.2em] text-white/52">
-              Why Michelle?
-            </p>
-            <h2 className={`${mouseMemoirs.className} text-6xl leading-[0.95] text-white sm:text-7xl`}>
-              I make learning feel possible.
-            </h2>
-            <p className="mt-5 text-lg leading-7 text-white/65">
-              Teaching, storytelling, and making ideas real.
-            </p>
-            <ol className="mt-9 hidden space-y-4 border-l border-white/24 pl-5 lg:block">
-              {whyMichelleProof.map((point) => (
-                <li key={point.number}>
-                  <a
-                    href={`#why-michelle-point-${point.number}`}
-                    className="text-sm leading-6 text-white/65 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                  >
-                    <span className="mr-3 text-white/38">{point.number}</span>
-                    {point.title}
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </aside>
-
-          <div className="min-w-0 border-t border-white/25">
-            {whyMichelleProof.map((point) => (
-              <article
-                id={`why-michelle-point-${point.number}`}
-                key={point.number}
-                className="scroll-mt-24 border-b border-white/25 py-10 sm:py-14 lg:min-h-[78vh] lg:py-16"
+          <div
+            id="why-michelle"
+            className="mx-auto w-[min(72rem,calc(100vw-3rem))] scroll-mt-20 py-16"
+          >
+            <div className="mb-14 flex flex-wrap items-end gap-5 sm:flex-nowrap sm:gap-7 lg:hidden">
+              <h2
+                className={`${mouseMemoirs.className} text-6xl font-normal leading-none tracking-tight text-white sm:text-8xl`}
               >
-                <div className="grid items-start gap-8 sm:grid-cols-[minmax(0,1fr)_15rem] sm:gap-10 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-12">
-                  <div className="space-y-6">
-                    <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/48">
-                      Why Michelle · {point.number}
-                    </p>
-                    <h3 className={`${mouseMemoirs.className} max-w-3xl text-5xl leading-[0.98] text-white sm:text-6xl lg:text-7xl`}>
-                      {point.title}
-                    </h3>
-                    <p className="max-w-2xl text-xl leading-8 text-white sm:text-2xl sm:leading-9">
-                      {point.lead}
-                    </p>
-                    <p className="max-w-2xl text-lg leading-8 text-white/68 sm:text-xl sm:leading-9">
-                      {point.body}
-                    </p>
-                  </div>
-
-                  <a
-                    href={point.reel.instagramUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={`Watch ${point.reel.title} on Instagram`}
-                    className="group relative block aspect-[4/5] overflow-hidden border border-white/22 bg-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                  >
-                    {point.reel.posterSrc ? (
-                      <Image
-                        src={point.reel.posterSrc}
-                        alt=""
-                        fill
-                        className="object-cover transition duration-500 group-hover:scale-[1.03]"
-                        sizes="(min-width: 1024px) 272px, (min-width: 640px) 240px, calc(100vw - 48px)"
-                      />
-                    ) : null}
-                    <span className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
-                    <span className="absolute inset-x-0 bottom-0 p-5">
-                      <span className="block text-xs font-bold uppercase tracking-[0.16em] text-white/65">
-                        Teaching example
-                      </span>
-                      <span className={`${mouseMemoirs.className} mt-2 block text-3xl leading-none text-white sm:text-4xl`}>
-                        {point.reel.title}
-                      </span>
-                      <span className="mt-3 block text-xs font-semibold uppercase tracking-[0.12em] text-white/72">
-                        {[
-                          point.reel.views && `${point.reel.views} views`,
-                          point.reel.likes && `${point.reel.likes} likes`,
-                          point.reel.saves && `${point.reel.saves} saves`,
-                        ]
-                          .filter(Boolean)
-                          .join(" · ")}
-                      </span>
-                    </span>
-                  </a>
+                Why Michelle?
+              </h2>
+              <div
+                className="begin-codex-pet-lane"
+                role="img"
+                aria-label="Animated Michelle pet walking beside the Why Michelle heading"
+              >
+                <div className="begin-codex-pet-traveler" aria-hidden="true">
+                  <div className="begin-mia-sprite begin-mia-sprite-michelle" />
                 </div>
-              </article>
-            ))}
+              </div>
+            </div>
+
+            <div className="grid items-start lg:grid-cols-[19rem_minmax(0,1fr)] lg:gap-14">
+              <aside className="begin-why-michelle-sticky sticky top-20 hidden h-[calc(100vh-5rem)] flex-col justify-center lg:flex">
+                <h2
+                  className={`${mouseMemoirs.className} text-7xl font-normal leading-none tracking-tight text-white`}
+                >
+                  Why Michelle?
+                </h2>
+                <div
+                  className="begin-codex-pet-lane mt-5"
+                  role="img"
+                  aria-label="Animated Michelle pet walking beside the Why Michelle heading"
+                >
+                  <div className="begin-codex-pet-traveler" aria-hidden="true">
+                    <div className="begin-mia-sprite begin-mia-sprite-michelle" />
+                  </div>
+                </div>
+                <WhyMichelleStepRail />
+              </aside>
+
+              <div className="min-w-0 max-w-4xl space-y-14 text-xl leading-9 text-white/72 sm:space-y-20 lg:space-y-0">
+            <div
+              id="why-michelle-point-1"
+              className="begin-why-michelle-story scroll-mt-24 space-y-7 lg:min-h-screen lg:py-20 lg:pr-4"
+            >
+              <div className="flex items-start gap-4 sm:items-center">
+                <Image
+                  src="/begin/chalk-numbers/chalk-circled-1.png"
+                  alt="1"
+                  width={512}
+                  height={512}
+                  className="mt-1 h-12 w-12 shrink-0 object-contain sm:mt-0 sm:h-14 sm:w-14 lg:hidden"
+                />
+                <h3
+                  className={`${mouseMemoirs.className} text-[2rem] leading-none text-white sm:text-5xl`}
+                >
+                  I make complicated concepts simple
+                </h3>
+              </div>
+              <p className="text-xl leading-8 text-white sm:text-2xl sm:leading-9">
+                I make new concepts useful to my audience by connecting them to
+                ideas they are already familiar with.
+              </p>
+              <p>
+                I&apos;ve been tutoring for years, long before I started
+                teaching online. That experience taught me how to break down
+                complex ideas and find the explanation that makes them click. I
+                bring the same approach to every video, using fun analogies and
+                practical use cases to make computer science and AI accessible
+                to anyone.
+              </p>
+              <ReelProofRow reels={featuredReelSections[0].reels} />
+              <div
+                className="begin-mobile-comment-carousel grid items-start gap-3 pt-2 sm:grid-cols-2 lg:grid-cols-3"
+                role="region"
+                aria-label="Audience comments. Swipe horizontally on mobile to see more."
+                tabIndex={0}
+              >
+                {[
+                  {
+                    src: "/begin/comments/agentic-ai-understanding.png",
+                    alt: "Audience comment praising the explanation of AI and agentic models",
+                    width: 562,
+                    height: 168,
+                  },
+                  {
+                    src: "/begin/comments/best-video-on-topic.png",
+                    alt: "Audience comment calling it one of the best videos on the topic",
+                    width: 574,
+                    height: 172,
+                  },
+                  {
+                    src: "/begin/comments/vibe-code-explanation.png",
+                    alt: "Audience comment praising the vibe coding explanation",
+                    width: 558,
+                    height: 164,
+                  },
+                  {
+                    src: "/begin/comments/enlightening-video.png",
+                    alt: "Audience comment describing the video as enlightening",
+                    width: 568,
+                    height: 128,
+                  },
+                  {
+                    src: "/begin/comments/beginner-coding-request.png",
+                    alt: "Audience comment asking for more beginner coding education",
+                    width: 794,
+                    height: 182,
+                  },
+                ].map((comment) => (
+                  <Image
+                    key={comment.src}
+                    src={comment.src}
+                    alt={comment.alt}
+                    width={comment.width}
+                    height={comment.height}
+                    className="h-auto w-full"
+                    sizes="(min-width: 1024px) 250px, (min-width: 768px) 390px, calc(100vw - 48px)"
+                  />
+                ))}
+              </div>
+            </div>
+
+            <div
+              id="why-michelle-point-2"
+              className="begin-why-michelle-story scroll-mt-24 space-y-7 lg:min-h-screen lg:py-20 lg:pr-4"
+            >
+              <div className="flex items-start gap-4 sm:items-center">
+                <Image
+                  src="/begin/chalk-numbers/chalk-circled-2.png"
+                  alt="2"
+                  width={512}
+                  height={512}
+                  className="mt-1 h-12 w-12 shrink-0 object-contain sm:mt-0 sm:h-14 sm:w-14 lg:hidden"
+                />
+                <h3
+                  className={`${mouseMemoirs.className} text-[2rem] leading-none text-white sm:text-5xl`}
+                >
+                  I keep it engaging for Gen Z
+                </h3>
+              </div>
+              <p className="text-xl leading-8 text-white sm:text-2xl sm:leading-9">
+                250K+ followers across platforms. Millions of video views. An
+                11% Instagram engagement rate by reach.
+              </p>
+              <p className="text-xl leading-8 text-white sm:text-2xl sm:leading-9">
+                The numbers speak for themselves. The philosophy that led me
+                here is simple:
+                <em>
+                  people learn so much more when ideas are presented in a fun
+                  and engaging way.
+                </em>
+              </p>
+              <p>
+                My audience loves the variety in my content, whether it&apos;s
+                my challenge videos, inspiring stories, or tech news. Because I
+                speak fluent Gen Z, I keep them captivated with memes, jokes,
+                and nostalgic references. Basically, we&apos;re always having
+                fun while we learn.
+              </p>
+              <ReelProofRow reels={featuredReelSections[1].reels} />
+              <div
+                className="begin-mobile-comment-carousel grid items-start gap-3 pt-2 sm:grid-cols-2"
+                role="region"
+                aria-label="Audience comments. Swipe horizontally on mobile to see more."
+                tabIndex={0}
+              >
+                {[
+                  {
+                    src: "/begin/comments/positive-growth-impact.png",
+                    alt: "Audience comment describing the positive impact of Michelle's content",
+                    width: 812,
+                    height: 128,
+                  },
+                  {
+                    src: "/begin/comments/audience-trust-following.png",
+                    alt: "Audience comment expressing trust and love for Michelle's content",
+                    width: 872,
+                    height: 148,
+                  },
+                ].map((comment) => (
+                  <Image
+                    key={comment.src}
+                    src={comment.src}
+                    alt={comment.alt}
+                    width={comment.width}
+                    height={comment.height}
+                    className="h-auto w-full"
+                    sizes="(min-width: 768px) 390px, calc(100vw - 48px)"
+                  />
+                ))}
+              </div>
+            </div>
+
+            <div
+              id="why-michelle-point-3"
+              className="begin-why-michelle-story scroll-mt-24 space-y-7 lg:min-h-screen lg:py-20 lg:pr-4"
+            >
+              <div className="flex items-start gap-4 sm:items-center">
+                <Image
+                  src="/begin/chalk-numbers/chalk-circled-3.png"
+                  alt="3"
+                  width={512}
+                  height={512}
+                  className="mt-1 h-12 w-12 shrink-0 object-contain sm:mt-0 sm:h-14 sm:w-14 lg:hidden"
+                />
+                <h3
+                  className={`${mouseMemoirs.className} text-[2rem] leading-none text-white sm:text-5xl`}
+                >
+                  I already teach people how to build with AI
+                </h3>
+              </div>
+              <p>
+                In my Lovable series, I built three web apps in three days. Each day gave viewers a new project to follow along with.
+              </p>
+              <p className="text-xl leading-8 text-white sm:text-2xl sm:leading-9">
+                The Lovable reel reached 100K views and earned 500 saves. My tutorial on the proper way to vibe code earned 8.9K saves.
+              </p>
+              <ReelProofRow reels={cursorBuildProofReels} />
+              
+            </div>
+
+              </div>
+            </div>
           </div>
-        </div>
-      </section>
 
       <section
         id="lets-talk"
@@ -584,11 +959,7 @@ export default function Base44ProposalPage() {
           <p
             className={`${mouseMemoirs.className} text-6xl leading-none text-white sm:text-8xl`}
           >
-            Let’s make the internet more beautiful.
-          </p>
-          <p className="mt-5 max-w-2xl text-xl leading-8 text-white/72 sm:text-2xl">
-            Ten design questions. Ten Base44 builds. Let’s make a series people
-            can learn from and explore.
+            Let’s make the internet beautiful.
           </p>
           <div className="pt-8">
             <a
@@ -599,9 +970,6 @@ export default function Base44ProposalPage() {
               Let’s talk about it
             </a>
           </div>
-          <footer className="pt-20 text-center text-base text-white/48">
-            Let’s show people what makes a website beautiful.
-          </footer>
         </div>
       </section>
     </main>
