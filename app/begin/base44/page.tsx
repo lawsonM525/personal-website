@@ -668,9 +668,6 @@ export default function Base44ProposalPage() {
                 it, and recreate the idea in their own way.
               </p>
             </div>
-            <p className={`${mouseMemoirs.className} max-w-4xl text-4xl leading-tight text-white sm:text-6xl`}>
-              Ten ways to see beauty. Ten websites to make it visible.
-            </p>
           </div>
         </div>
       </section>
