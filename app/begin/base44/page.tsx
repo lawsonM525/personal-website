@@ -81,14 +81,14 @@ const episodes = [
   },
   {
     number: "09",
-    principle: "A pleasurable response",
+    principle: "A strong pleasurable response",
     question: "What turns a pleasing detail into a feeling that actually resonates?",
     build: "A small-batch chocolate shop site designed to make browsing, choosing, and imagining a gift feel delightful.",
   },
   {
     number: "10",
-    principle: "Beauty comes from seeing you",
-    question: "What changes when a website carries the personality, taste, and energy of the person who made it?",
+    principle: "Beauty comes from us seeing YOU",
+    question: "What changes when we can feel the personality, taste, and energy of the person who made the site?",
     build: "A personal site built around one person’s references, favorite colors, curiosities, and the idea they want to bring into the world.",
   },
 ];
