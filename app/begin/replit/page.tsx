@@ -761,7 +761,7 @@ export default function ReplitProposalPage() {
                 My audience knows how much I love computer science. Explaining linked lists, stacks and other data structures is how I started making content in the first place.
               </p>
               <p>
-                I was tutoring long before I started teaching online. To explain a stack, I’d ask what happens when you hit undo three times. People already know which change disappears first. Now they have a name for the idea behind it.
+                I was tutoring long before I started teaching online. I brought that love of teaching to my videos, where I break down complicated ideas in AI and computer science through projects my younger viewers want to try. Whether I’m showing them how to vibe code or how to add sign-in to an app, I want them to understand it well enough to explain it to a friend long after they’ve scrolled past.
               </p>
               <ReelProofRow reels={featuredReelSections[0].reels} />
               <div
