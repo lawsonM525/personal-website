@@ -149,7 +149,7 @@ const proofReels = [
   },
 ];
 
-const contactHref = `mailto:team@michellescomputer.com,michelle@michellescomputer.com,mona@michellescomputer.com?subject=${encodeURIComponent(
+const contactHref = `mailto:team@michellescomputer.com,%20michelle@michellescomputer.com,%20mona@michellescomputer.com?subject=${encodeURIComponent(
   "Computer Science 101 with Replit × Michelle Lawson",
 )}&body=${encodeURIComponent(
   "Hi team, Michelle, and Mona,\n\nI’d love to talk about the ten-part series Computer Science 101 with Replit.\n\nWhat would be the best next step?\n\nBest,",
