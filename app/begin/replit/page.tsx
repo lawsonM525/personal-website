@@ -645,9 +645,10 @@ export default function ReplitProposalPage() {
           <div className="space-y-8">
             <ChalkHeading>If AI can write the code, what’s left to learn?</ChalkHeading>
             <div className="max-w-4xl space-y-6 text-xl leading-8 text-white/75 sm:text-2xl sm:leading-9">
-              <p>Say you ask AI to build a dating app that matches compatible people. What does compatible mean? Should agreeing about having kids count as much as liking the same music?</p>
-              <p>Before you can tell a computer how to find a good match, you have to decide what a good match is. Then you need a way to tell if your rules work. That’s computational thinking.</p>
-              <p>With Replit handling the syntax, beginners can start making those decisions on day one. That’s the part of engineering I want to teach.</p>
+              <p>Imagine you’ve just vibe coded your first app. It works, you’re excited, and then someone asks you how it works. Could you explain it?</p>
+              <p>That’s a real worry for a lot of young people studying computer science or hoping to become engineers. They want to keep up with AI. They also want the confidence that comes from sitting with a problem long enough to figure it out for themselves.</p>
+              <p>I used Replit in middle school and high school because I could open a browser and start coding without downloading anything. Now Replit can even write the code for me.</p>
+              <p>That’s why I want to teach this series on Replit. When you spend less time trying to get the syntax right, you can spend more time thinking through the problem. And when the code runs, you can ask yourself, “Why did that work? What would happen if I changed this?” Then you can try it right there.</p>
             </div>
           </div>
         </div>
@@ -696,10 +697,10 @@ export default function ReplitProposalPage() {
       </section>
 
       <section id="replit" className="mx-auto max-w-5xl scroll-mt-20 space-y-8 px-6 py-20 sm:px-10 lg:py-28">
-        <ChalkHeading>I learned to code on Replit.</ChalkHeading>
+        <ChalkHeading>What happens when you change one line?</ChalkHeading>
         <div className="max-w-3xl space-y-6 text-xl leading-8 text-white/75 sm:text-2xl sm:leading-9">
-          <p>I was still in school when I started using Replit. I could open a browser, write a few lines of code and immediately see what they did. Years later, I’m a software engineer, and the same place I went to learn how to write code can now write it for me.</p>
-          <p>I’d love to bring a new generation of beginners back to that experience of figuring something out for yourself. In the recursion lesson, for example, I’ll ask Replit Agent to draw a tree. Then we’ll open the code, find the line that tells the branches when to stop growing and change it together.</p>
+          <p>In the recursion lesson, I’ll ask Replit Agent to draw a tree where every branch splits into two. Then we’ll open the code in Replit and find the line that tells the branches when to stop.</p>
+          <p>Before we change it, I’ll ask viewers to guess how many more branch tips we’ll get if we let the tree grow one level deeper. They can open the project, change that number and run it themselves. When they can explain why the number of tips doubled, they’ve learned something they can use the next time they build.</p>
         </div>
       </section>
 
