@@ -642,12 +642,12 @@ export default function ReplitProposalPage() {
       >
         <div className="mx-auto max-w-4xl">
           <div className="space-y-8">
-            <ChalkHeading>If AI can write the code, what’s left to learn?</ChalkHeading>
+            <ChalkHeading>Everyone’s learning to vibe code. Who’s teaching them computer science?</ChalkHeading>
             <div className="max-w-4xl space-y-6 text-xl leading-8 text-white/75 sm:text-2xl sm:leading-9">
-              <p>Imagine you’ve just vibe coded your first app. It works, you’re excited, and then someone asks you how it works. Could you explain it?</p>
-              <p>That’s a real worry for a lot of young people studying computer science or hoping to become engineers. They want to keep up with AI. They also want the confidence that comes from sitting with a problem long enough to figure it out for themselves.</p>
-              <p>I used Replit in middle school and high school because I could open a browser and start coding without downloading anything. Now Replit can even write the code for me.</p>
-              <p>That’s why I want to teach this series on Replit. When you spend less time trying to get the syntax right, you can spend more time thinking through the problem. And when the code runs, you can ask yourself, “Why did that work? What would happen if I changed this?” Then you can try it right there.</p>
+              <p>My video on how to vibe code properly got 484,000 views and 30,600 saves. A lot of the young people watching want to become software engineers. They’re eager to use AI, and they’re worried about what they might miss by letting it solve every problem for them.</p>
+              <p>The question I want to answer for them is simple. <strong className="text-white">How do I use AI to get better at programming when it can do my homework for me?</strong></p>
+              <p>I learned to code on Replit in middle school and high school. Back then, I could open a browser and run my first program without downloading a thing. Today, a student can ask Replit Agent to build an app, open the code it wrote and experiment with it in that same browser.</p>
+              <p>That’s the opportunity for Replit. Every video gives viewers a reason to come back and practice one new skill in a working project. By the end, they’ll have used Replit to make the decisions they’ll face as engineers, from choosing how to organize data to tracking down a bug when the code looks right.</p>
             </div>
           </div>
         </div>
