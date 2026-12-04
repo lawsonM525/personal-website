@@ -648,7 +648,7 @@ export default function ReplitProposalPage() {
             </h2>
             <div className="max-w-4xl space-y-6 text-xl leading-8 text-white/75 sm:text-2xl sm:leading-9">
               <p>My video on how to vibe code properly got 484,000 views and 30,600 saves. A lot of the young people watching want to become software engineers. They’re eager to use AI, and they’re worried about what they might miss by letting it solve every problem for them.</p>
-              <p>The question I want to answer for them is simple. <strong className="text-white">How do I use AI to get better at programming when it can do my homework for me?</strong></p>
+              <p><strong className="text-white">How do I build with AI and still learn to think like a computer scientist?</strong></p>
               <p>I learned to code on Replit in middle school and high school. Back then, I could open a browser and run my first program without downloading a thing. Today, a student can ask Replit Agent to build an app, open the code it wrote and experiment with it in that same browser.</p>
               <p>That’s the opportunity for Replit. Every video gives viewers a reason to come back and practice one new skill in a working project. By the end, they’ll have used Replit to make the decisions they’ll face as engineers, from choosing how to organize data to tracking down a bug when the code looks right.</p>
             </div>
