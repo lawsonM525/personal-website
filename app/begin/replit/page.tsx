@@ -907,9 +907,6 @@ export default function ReplitProposalPage() {
               <p>
                 In my Lovable series, I built three web apps in three days. Each day gave viewers a new project to follow along with.
               </p>
-              <p className="text-xl leading-8 text-white sm:text-2xl sm:leading-9">
-                The Lovable reel reached 100K views and earned 500 saves. My tutorial on the proper way to vibe code earned 8.9K saves.
-              </p>
               <ReelProofRow reels={cursorBuildProofReels} />
               
             </div>
