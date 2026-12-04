@@ -29,7 +29,6 @@ const sections = [
   { id: "introduction", label: "Introduction" },
   { id: "idea", label: "The idea" },
   { id: "series", label: "Ten lessons" },
-  { id: "replit", label: "Why Replit" },
   { id: "why-michelle", label: "Why Michelle?" },
   { id: "lets-talk", label: "Let’s talk" },
 ];
@@ -693,14 +692,6 @@ export default function ReplitProposalPage() {
             ))}
           </div>
 
-        </div>
-      </section>
-
-      <section id="replit" className="mx-auto max-w-5xl scroll-mt-20 space-y-8 px-6 py-20 sm:px-10 lg:py-28">
-        <ChalkHeading>What happens when you change one line?</ChalkHeading>
-        <div className="max-w-3xl space-y-6 text-xl leading-8 text-white/75 sm:text-2xl sm:leading-9">
-          <p>In the recursion lesson, I’ll ask Replit Agent to draw a tree where every branch splits into two. Then we’ll open the code in Replit and find the line that tells the branches when to stop.</p>
-          <p>Before we change it, I’ll ask viewers to guess how many more branch tips we’ll get if we let the tree grow one level deeper. They can open the project, change that number and run it themselves. When they can explain why the number of tips doubled, they’ve learned something they can use the next time they build.</p>
         </div>
       </section>
 
