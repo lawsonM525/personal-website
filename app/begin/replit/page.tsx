@@ -16,11 +16,11 @@ const mouseMemoirs = Mouse_Memoirs({
 
 export const metadata: Metadata = {
   ...buildPageMetadata({
-    title: "Can I build you an app? | Replit × Michelle Lawson",
+    title: "Computer Science 101 with Replit | Michelle Lawson",
     description:
-      "Michelle Lawson builds apps in Replit for people in her community, then hands each app to the person who inspired it.",
+      "Learn to think like a computer scientist from scratch with Michelle Lawson. Ten Replit projects, from a literal sandwich maker to your first original app.",
     path: "/begin/replit",
-    images: ["/begin/replit-share.png"],
+    images: ["/begin/replit-cs101.png"],
   }),
   robots: { index: false, follow: false },
 };
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 const sections = [
   { id: "introduction", label: "Introduction" },
   { id: "idea", label: "The idea" },
-  { id: "series", label: "Five episodes" },
+  { id: "series", label: "Ten lessons" },
   { id: "replit", label: "Why Replit" },
   { id: "why-michelle", label: "Why Michelle?" },
   { id: "lets-talk", label: "Let’s talk" },
@@ -37,33 +37,63 @@ const sections = [
 const episodes = [
   {
     number: "01",
-    title: "The group chat that never makes plans",
-    question: "How many times have you said “we should hang out” and actually picked a date?",
-    build: "I’ll start with my own friends. Everyone taps the evenings they’re free and sets a budget. The app picks the night that works for the most people. We’ll see if we actually get to jazz.",
+    title: "Computational thinking",
+    question: "Can you teach a computer how to make a sandwich?",
+    build: "We’ll build a very literal sandwich maker. Tell it to put peanut butter on the bread and it might put the entire jar on top. We’ll break the task into steps until the instructions work.",
   },
   {
     number: "02",
-    title: "The baker with orders in five different DMs",
-    question: "Can you tell me how many cupcakes you need to bake this Saturday without opening Instagram?",
-    build: "I’ll build a tiny order page for a home baker. One view adds up every flavor by the dozen. Another shows which boxes need to be ready for each pickup. The baker gets to decide what’s missing before the weekend rush.",
+    title: "Variables and logic",
+    question: "How does a quiz decide which fictional character you are?",
+    build: "We’ll build a personality quiz and keep the scores visible as we play. When two characters tie, viewers get to write the rule that decides who wins.",
   },
   {
     number: "03",
-    title: "The student with 83 saved tutorials",
-    question: "If you had 20 minutes right now, which one would you start?",
-    build: "We’ll turn a student’s saved links into a course around one project they want to finish. They’ll choose how much time they have and get one lesson plus a small thing to make with it.",
+    title: "Loops and recursion",
+    question: "How do you draw a whole forest with instructions for one branch?",
+    build: "We’ll use a loop to plant a row of trees. Then we’ll make each branch grow two smaller branches and decide when to stop. Change the angle and see what grows.",
   },
   {
     number: "04",
-    title: "The closet full of nothing to wear",
-    question: "What would you wear if you had to style the one thing you never take off the hanger?",
-    build: "A viewer picks the piece. We’ll build a dressing room where they can mix photos of their own clothes, save three outfits and send a vote to their friends. They’ll wear the winner.",
+    title: "Algorithms",
+    question: "Can two people be a perfect match if they disagree about everything except one thing?",
+    build: "We’ll build a dating app with fictional profiles. First we’ll count shared interests. Then we’ll give one answer more weight and see who gets a different match.",
   },
   {
     number: "05",
-    title: "The family recipe nobody wrote down",
-    question: "How much ginger is “you’ll know when it smells right”?",
-    build: "We’ll turn a family cooking lesson into a recipe you can follow by sight and sound. Tap a step to hear the cook explain it or see what the pot should look like. Then someone else in the family tries to make dinner with the app.",
+    title: "Data structures",
+    question: "How does a library find a book without checking every shelf?",
+    build: "We’ll build a search engine for my bookshelf. We’ll count how many titles it checks, then build an index linking each word to the books that contain it.",
+  },
+  {
+    number: "06",
+    title: "Probability and simulation",
+    question: "Could the exact same post go viral one day and flop the next?",
+    build: "We’ll build a tiny social network and release the same post a hundred times. We’ll keep the sharing odds fixed and watch how much the audience changes by chance.",
+  },
+  {
+    number: "07",
+    title: "APIs",
+    question: "How does an app know it’s raining in Accra?",
+    build: "We’ll build a morning newspaper with weather from Accra and San Francisco. We’ll trace one request from the city we choose to the forecast that appears on the page.",
+  },
+  {
+    number: "08",
+    title: "Databases",
+    question: "Where does a message go when you close the app?",
+    build: "We’ll make a digital time capsule. Save a letter with an opening date, close the tab, then come back and see how the app finds your letter and decides when to reveal it.",
+  },
+  {
+    number: "09",
+    title: "Machine learning",
+    question: "How many songs do you have to rate before a computer gets your taste?",
+    build: "We’ll train a simple music recommender on ratings for a small collection of tracks. We’ll save a few ratings to see how well it predicts them, then investigate its worst guess.",
+  },
+  {
+    number: "10",
+    title: "Software engineering",
+    question: "How do you know your app is ready for someone else to use?",
+    build: "Viewers will take an idea of their own from a sketch to a published Replit app. We’ll define what it should do, test the cases most likely to break it and watch a friend try it without instructions.",
   },
 ];
 
@@ -121,9 +151,9 @@ const proofReels = [
 ];
 
 const contactHref = `mailto:team@michellescomputer.com?cc=michelle@michellescomputer.com&bcc=mona@michellescomputer.com&subject=${encodeURIComponent(
-  "Replit × Michelle — Can I build you an app?",
+  "Computer Science 101 with Replit × Michelle Lawson",
 )}&body=${encodeURIComponent(
-  "Hi team, Michelle, and Mona,\n\nI’d love to talk about the five-part series, Can I build you an app?\n\nWhat would be the best next step?\n\nBest,",
+  "Hi team, Michelle, and Mona,\n\nI’d love to talk about the ten-part series Computer Science 101 with Replit.\n\nWhat would be the best next step?\n\nBest,",
 )}`;
 
 function ReelProofRow({ reels }: { reels: FeaturedReel[] }) {
@@ -446,16 +476,16 @@ export default function ReplitProposalPage() {
             <h1
               className={`${mouseMemoirs.className} relative max-w-6xl text-[clamp(3.5rem,8vw,7.5rem)] font-normal leading-[0.92]`}
             >
-              Can I build you an app?
+              Computer Science 101 <span className="block">with Replit</span>
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-7 text-white/76 sm:mt-7 sm:text-2xl sm:leading-9">
-              Tell me one thing you wish you had an app for. I’ll build it in Replit, hand it to you, and film what happens when you try it.
+              Replit can write the code for you. That makes this the perfect time to learn how to think like a computer scientist.
             </p>
             <a
               href="#series"
               className="mt-7 inline-flex min-h-12 items-center justify-center rounded-full border border-white/40 px-7 py-2.5 text-base font-semibold text-white transition hover:border-white hover:bg-white hover:text-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white sm:mt-8 sm:min-h-14 sm:text-lg"
             >
-              See the series
+              Explore the lessons
             </a>
           </div>
         </div>
@@ -613,10 +643,11 @@ export default function ReplitProposalPage() {
       >
         <div className="mx-auto max-w-4xl">
           <div className="space-y-8">
-            <ChalkHeading>What’s the last thing you made a spreadsheet for?</ChalkHeading>
+            <ChalkHeading>If AI can write the code, what’s left to learn?</ChalkHeading>
             <div className="max-w-4xl space-y-6 text-xl leading-8 text-white/75 sm:text-2xl sm:leading-9">
-              <p>That’s the question I’d ask my audience. I want to see the color-coded tabs, the notes app lists, the group chats with six pinned messages. People have already figured out what they need their software to do.</p>
-              <p>In each episode, we’ll take one of those workarounds and turn it into an app together. I’ll show viewers what I ask Replit Agent to build, where the first version falls short, and what we change after someone uses it.</p>
+              <p>Say you ask AI to build a dating app that matches compatible people. What does compatible mean? Should agreeing about having kids count as much as liking the same music?</p>
+              <p>Before you can tell a computer how to find a good match, you have to decide what a good match is. Then you need a way to tell if your rules work. That’s computational thinking.</p>
+              <p>With Replit handling the syntax, beginners can start making those decisions on day one. That’s the part of engineering I want to teach.</p>
             </div>
           </div>
         </div>
@@ -628,12 +659,12 @@ export default function ReplitProposalPage() {
       >
         <div className="mx-auto max-w-6xl">
           <div className="max-w-4xl space-y-6">
-            <ChalkHeading>Five apps for five people.</ChalkHeading>
+            <ChalkHeading>Computer science from scratch.</ChalkHeading>
             <p className="max-w-3xl text-xl leading-8 text-white/75 sm:text-2xl sm:leading-9">
-              I’ll kick things off with my own group chat and invite viewers to pitch the next four projects in the comments.
+              Each of the ten short videos starts with a question. We’ll make a prediction, build a project in Replit and see where our thinking holds up.
             </p>
             <p className="max-w-3xl text-lg leading-7 text-white/75">
-              These are examples of where the series could go. The final lineup will depend on what people send in.
+              Every lesson comes with a working Replit project and a challenge. Viewers can open their own copy, change a rule and see what happens. No coding experience required.
             </p>
           </div>
 
@@ -665,10 +696,10 @@ export default function ReplitProposalPage() {
       </section>
 
       <section id="replit" className="mx-auto max-w-5xl scroll-mt-20 space-y-8 px-6 py-20 sm:px-10 lg:py-28">
-        <ChalkHeading>What would you change?</ChalkHeading>
+        <ChalkHeading>I learned to code on Replit.</ChalkHeading>
         <div className="max-w-3xl space-y-6 text-xl leading-8 text-white/75 sm:text-2xl sm:leading-9">
-          <p>Imagine the baker opens the app and sees 48 cupcakes due Saturday. She needs to know how many to frost by 9 a.m. That’s the part I want people to see. We’ll put her request into Replit Agent and watch her try the new pickup schedule.</p>
-          <p>Each of the five short videos will link to a working app and a public Replit project with sample data. Viewers can remix it, change one thing for themselves, and share their version. I’ll open the next episode with a favorite remix.</p>
+          <p>I was still in school when I started using Replit. I could open a browser, write a few lines of code and immediately see what they did. Years later, I’m a software engineer, and the same place I went to learn how to write code can now write it for me.</p>
+          <p>I’d love to bring a new generation of beginners back to that experience of figuring something out for yourself. In the recursion lesson, for example, I’ll ask Replit Agent to draw a tree. Then we’ll open the code, find the line that tells the branches when to stop growing and change it together.</p>
         </div>
       </section>
 
@@ -732,16 +763,10 @@ export default function ReplitProposalPage() {
                 </h3>
               </div>
               <p className="text-xl leading-8 text-white sm:text-2xl sm:leading-9">
-                I make new concepts useful to my audience by connecting them to
-                ideas they are already familiar with.
+                My audience knows how much I love computer science. Explaining linked lists, stacks and other data structures is how I started making content in the first place.
               </p>
               <p>
-                I&apos;ve been tutoring for years, long before I started
-                teaching online. That experience taught me how to break down
-                complex ideas and find the explanation that makes them click. I
-                bring the same approach to every video, using fun analogies and
-                practical use cases to make computer science and AI accessible
-                to anyone.
+                I was tutoring long before I started teaching online. To explain a stack, I’d ask what happens when you hit undo three times. People already know which change disappears first. Now they have a name for the idea behind it.
               </p>
               <ReelProofRow reels={featuredReelSections[0].reels} />
               <div
@@ -902,7 +927,7 @@ export default function ReplitProposalPage() {
                     People in my audience often tell me how beautiful they think{" "}
                     <a href="https://michellescomputer.com" className="underline decoration-white/40 underline-offset-4">my website</a> is.
                     I built a desktop you can explore, right down to a working Paint app and Minesweeper.
-                    I want people to feel that same freedom to make software as personal as they like.
+                    Even a game of Minesweeper is a computer science lesson. How does clicking one square uncover a whole patch of empty space?
                   </p>
                 <a href="https://michellescomputer.com" className="block overflow-hidden rounded-2xl focus-visible:ring-2 focus-visible:ring-white" aria-label="Explore Michelle’s Computer">
                     <img
@@ -928,7 +953,7 @@ export default function ReplitProposalPage() {
           <p
             className={`${mouseMemoirs.className} text-6xl leading-none text-white sm:text-8xl`}
           >
-            Let’s build the first one.
+            Let’s teach the next generation of computer scientists.
           </p>
           <div className="pt-8">
             <a
