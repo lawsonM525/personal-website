@@ -642,7 +642,10 @@ export default function ReplitProposalPage() {
       >
         <div className="mx-auto max-w-4xl">
           <div className="space-y-8">
-            <ChalkHeading>Everyone’s learning to vibe code. Who’s teaching them computer science?</ChalkHeading>
+            <h2 className={`${mouseMemoirs.className} text-[min(5.65vw,3.5rem)] font-normal leading-[1.07] text-white`}>
+              <span className="block">Everyone’s learning to vibe code.</span>
+              <span className="block">Who’s teaching them computer science?</span>
+            </h2>
             <div className="max-w-4xl space-y-6 text-xl leading-8 text-white/75 sm:text-2xl sm:leading-9">
               <p>My video on how to vibe code properly got 484,000 views and 30,600 saves. A lot of the young people watching want to become software engineers. They’re eager to use AI, and they’re worried about what they might miss by letting it solve every problem for them.</p>
               <p>The question I want to answer for them is simple. <strong className="text-white">How do I use AI to get better at programming when it can do my homework for me?</strong></p>
