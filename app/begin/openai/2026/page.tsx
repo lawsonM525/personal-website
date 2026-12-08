@@ -425,7 +425,7 @@ export default function Recap(){
       </section>
       <section className="text-center mt-24 sm:mt-36">
         <h2 className={heading}>I’d love to keep working together.</h2>
-        <p className={copy+" mx-auto"}>This year, I got to introduce my audience to Codex and then show them what I was doing with it in my own life. I still love that I got to make a video about how I edit my videos.</p>
+        <p className={copy+" mx-auto"}>This year, I got to introduce my audience to Codex and then show them what I was doing with it in my own life.</p>
         <p className={copy+" mx-auto mt-5"}>I’d love to explore a longer-term partnership as a Codex ambassador. We could keep working together on launches and give my audience more of the everyday experiments they’ve enjoyed between campaigns.</p>
         <a className="inline-block rounded-full ring-1 ring-white/70 px-9 py-5 mt-9 text-xl font-semibold hover:text-black hover:bg-white" href="mailto:team@michellescomputer.com,%20michelle@michellescomputer.com,%20mona@michellescomputer.com?subject=OpenAI%20and%20Michelle%20Lawson">Let’s talk about it</a>
       </section>
