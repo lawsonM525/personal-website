@@ -19,6 +19,11 @@ const nextConfig = {
       }],
     }]
   },
+  async rewrites() {
+    return { beforeFiles: [
+      { source: '/begin/openai/2026', destination: '/openai-recap-2026.html' }
+    ], afterFiles: [], fallback: [] }
+  },
   async redirects() {
     return [{
       source: '/:path*',
