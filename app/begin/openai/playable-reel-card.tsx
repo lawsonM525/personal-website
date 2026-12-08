@@ -23,21 +23,24 @@ export function PlayableReelCard({
     .join(" · ");
 
   const startVideo = () => {
+    const video = videoRef.current;
+    if (!video || !reel.videoSrc) return;
+    if (!video.hasAttribute("src")) video.src = reel.videoSrc;
     setHasStarted(true);
-    void videoRef.current?.play();
+    void video.play().catch(() => setHasStarted(false));
   };
 
   return (
     <>
       <video
         ref={videoRef}
-        src={reel.videoSrc}
+        src={reel.posterSrc ? undefined : reel.videoSrc}
         poster={reel.posterSrc || undefined}
         aria-label={reel.title}
         className="h-full w-full object-cover"
         controls={hasStarted}
         playsInline
-        preload="metadata"
+        preload={reel.posterSrc ? "none" : "metadata"}
         onPlay={() => setHasStarted(true)}
       />
 
