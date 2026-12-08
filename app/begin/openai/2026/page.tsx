@@ -429,7 +429,7 @@ export default function Recap(){
         })}</div>
         {["Instagram","Facebook","LinkedIn"].map((p,i)=>{
           const rows=posts.filter(r=>r.p===p);
-          return <details key={p} className="recap-row py-4 group">
+          return <details key={p} open={p==="Instagram"} className="recap-row py-4 group">
             <summary className="flex items-center gap-3 sm:gap-6 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
               <Image src={"/begin/chalk-numbers/chalk-circled-"+(i+1)+".png"} width={60} height={60} alt="" className="w-9 sm:w-14"/>
               <span className={font+" text-3xl sm:text-5xl"}>{p}</span>
