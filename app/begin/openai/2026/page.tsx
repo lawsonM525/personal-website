@@ -367,7 +367,7 @@ export default function Recap(){
       </header>
       <section>
         <h2 className={heading}>What caught my audience’s attention?</h2>
-        <p className={copy}>What’s new in Codex? What can I get for free as a student? And can it edit my videos? Here’s how I answered those questions on Instagram.</p>
+        <p className={copy}>My audience wants to know what a new release makes possible for them. Across Instagram, Facebook and LinkedIn, people took an interest in how OpenAI employees use agents at work, what students can try for free and how I use AI in my own creative projects. My favorite part is showing them enough of the process to try it themselves. Here are three examples from Instagram.</p>
         <style>{`
           @media (prefers-reduced-motion:no-preference) {
             @keyframes recap-in {from {opacity:0;transform:translateY(22px)} to {opacity:1;transform:none}}
