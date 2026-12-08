@@ -417,7 +417,7 @@ export default function Recap(){
         <h2 className={heading}>I kept talking about OpenAI between campaigns.</h2>
         <div className={copy+" space-y-5"}>
           <p>My 36 organic posts earned 1.2 million impressions. Six of the eight posts with the most impressions were organic. On Facebook, <a className={link} href={posts[2].u}>how to give an AI agent instructions</a> and <a className={link} href={posts[3].u}>how OpenAI employees use agents</a> drew over half a million impressions together.</p>
-          <p>My favorite was <a className={link} href={posts[4].u}>showing people how to edit videos with Codex</a>. It was my top organic Instagram post, with 115,398 impressions. “Computer use” can sound abstract until you watch an AI agent open your editing software and make a cut for you.</p>
+          <p>My favorite was <a className={link} href={posts[4].u}>showing people how to edit videos with Codex</a>. It was my top organic Instagram post, with 115,398 impressions. This is a wonderful use case for a feature as innovative as computer use.</p>
         </div>
       </section>
       <section id="numbers" className="scroll-mt-24">
