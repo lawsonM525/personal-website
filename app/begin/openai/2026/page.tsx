@@ -1,5 +1,5 @@
 import { Mouse_Memoirs } from "next/font/google";
-import { CountUpMetric } from "../count-up-metric";
+
 import Image from "next/image";
 import { ChalkTrail } from "../chalk-trail";
 import { PlayableReelCard } from "../playable-reel-card";
@@ -351,17 +351,36 @@ const csv = [["Title","Platform","Type","Impressions","URL"],...posts.map((r,i)=
 const poster = "/begin/openai/2026/footage-49.webp";
 export const dynamic = "force-static";
 
+function RecapTotal({value}:{value:string}) {
+  const frames = Array.from({length:12},(_,i)=>{
+    const amount = parseFloat(value)*(i+1)/13;
+    return value.endsWith("M") ? amount.toFixed(2)+"M" : String(Math.round(amount));
+  });
+  return <span className="recap-total" aria-label={value}>
+    <span aria-hidden="true" className="recap-digits" data-steps={frames.join("\n")}>{value}</span>
+  </span>
+}
+
 export default function Recap(){
   return <main className="begin-openai-page bg-black text-white pt-16" style={{cursor:"url('/begin/chalk-cursor.png') 12 12, auto"}}>
     <ChalkTrail/>
     <div className="mx-auto max-w-6xl px-6 sm:px-12 pb-32">
+      <style>{`
+        .recap-total {display:block; overflow:hidden; height:1.25em; line-height:1.25em; margin:.12em auto}
+        .recap-digits {position:relative; display:block}
+        @media (prefers-reduced-motion:no-preference) {
+          .recap-digits::before {content:attr(data-steps);white-space:pre;position:absolute;bottom:100%;left:0;width:100%}
+          .recap-digits {animation:recap-count 600ms steps(12,end) 1}
+          @keyframes recap-count {from {transform:translateY(1200%)} to {transform:translateY(0)}}
+        }
+      `}</style>
       <header className="relative text-center pt-16 sm:pt-24 pb-20">
         <p className="text-sm font-bold tracking-[.18em] uppercase">2026 in review</p>
         <h1 className={font+" mt-5 text-[clamp(3rem,9vw,7.8rem)] leading-none"}>Michelle Lawson × OpenAI</h1>
         <Image src="/begin/chalk-heart.png" width={90} height={90} alt="" className="absolute top-9 right-0 w-12 rotate-12 sm:w-20"/>
         <p className="mx-auto max-w-2xl mt-7 text-lg sm:text-2xl leading-relaxed">Together, we showed ambitious Gen Z students, builders and creators how to use OpenAI’s tools to bring their ideas to life.</p>
         <div className="grid grid-cols-3 max-w-2xl mx-auto mt-10">
-          {[[ "5.74M","impressions"],["46","posts"],["36","organic posts"]].map(([n,label],index)=><div key={label}><span className={font+" block text-[clamp(2rem,8vw,4.5rem)] [&_span]:!min-w-0"}><CountUpMetric value={n} delayMs={index*110}/></span><span className="text-sm sm:text-lg">{label}</span></div>)}
+          {[[ "5.74M","impressions"],["46","posts"],["36","organic posts"]].map(([n,label])=><div key={label}><span className={font+" block text-[clamp(2rem,8vw,4.5rem)] [&_span]:!min-w-0"}><RecapTotal value={n}/></span><span className="text-sm sm:text-lg">{label}</span></div>)}
         </div>
         <a href="#numbers" className="inline-block mt-9 rounded-full ring-1 ring-white/60 px-6 py-3 hover:bg-white hover:text-black">See the numbers</a>
       </header>
