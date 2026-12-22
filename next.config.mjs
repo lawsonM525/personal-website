@@ -21,11 +21,16 @@ const nextConfig = {
   },
   async rewrites() {
     return { beforeFiles: [
+      { source: '/partnerships', destination: '/partnerships.html' },
       { source: '/begin/openai/2026', destination: '/openai-recap-2026.html' }
     ], afterFiles: [], fallback: [] }
   },
   async redirects() {
     return [{
+      source: '/work-with-michelle',
+      destination: '/partnerships',
+      permanent: true,
+    }, {
       source: '/:path*',
       has: [{ type: 'host', value: '(?:www\\.)?michellelawson\\.me' }],
       destination: 'https://michellescomputer.com/:path*',

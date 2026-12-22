@@ -27,6 +27,7 @@ const pages = [
   { label: "Michelle’s finds", description: "You won’t believe this was made with AI", href: "/learn/you-wont-believe-this-was-made-with-ai", keywords: "favorites favourite favorite tweets posts projects ai claude inspiration random eyes rockbiter" },
   { label: "The Girly Guide to AI", description: "Michelle’s illustrated book, from AI foundations to building your own project", href: "/girly-guide-to-ai", keywords: "girly guide artificial intelligence book textbook mia mai machine learning neural networks" },
 
+  { label: "Work with me", description: "Brand partnerships and inquiries", href: "/partnerships", keywords: "brands partners sponsor sponsorship advertising hire collaborate inquiry" },
   { label: "Magazine waitlist", description: "Join the waitlist for magazine updates", href: signupForms.magazine.pagePath, keywords: "magazine email signup waitlist" },
   { label: "Pen pals", description: "Stay in touch by letter or email", href: signupForms.penpals.pagePath, keywords: "pen pals letter mail email address signup" },
   { label: "My story", description: "About Michelle Lawson", href: "/about", keywords: "bio about story michelle" },
@@ -89,7 +90,7 @@ export function HomeHeader() {
           <button type="button" className={styles.searchButton} aria-label="Search pages" data-computer-sound="open" onClick={()=>{setQuery("");setSearchOpen(true)}}><Search size={26} aria-hidden="true"/><span>Search</span><kbd>⌘ K</kbd></button>
           <button type="button" className={styles.mobileMenuButton} aria-label={menuOpen?"Close navigation":"Open navigation"} aria-expanded={menuOpen} aria-controls="mobile-site-navigation" onClick={()=>setMenuOpen(value=>!value)}>{menuOpen?<X size={22}/>:<Menu size={26}/>}</button>
         </div>
-        {menuOpen&&<nav id="mobile-site-navigation" className={styles.mobileNav} aria-label="Mobile navigation">{mainLinks.map(item=><Link key={item.href} href={item.href} onClick={()=>setMenuOpen(false)}><span>{item.label}</span><ArrowUpRight size={17} aria-hidden="true"/></Link>)}<Link href="/research">Research</Link><Link href="/talks">Talks</Link><Link href="/posts">Posts</Link><a href={contactHref}>Email Michelle</a><button type="button" onClick={()=>{setMenuOpen(false);restartComputer(router.push)}}>Restart computer</button></nav>}
+        {menuOpen&&<nav id="mobile-site-navigation" className={styles.mobileNav} aria-label="Mobile navigation">{mainLinks.map(item=><Link key={item.href} href={item.href} onClick={()=>setMenuOpen(false)}><span>{item.label}</span><ArrowUpRight size={17} aria-hidden="true"/></Link>)}<Link href="/research">Research</Link><Link href="/talks">Talks</Link><Link href="/posts">Posts</Link><a href="/partnerships">Work with me</a><a href={contactHref}>Email Michelle</a><button type="button" onClick={()=>{setMenuOpen(false);restartComputer(router.push)}}>Restart computer</button></nav>}
       </header>
       <nav className={styles.mobileQuickLinks} aria-label="Quick navigation">{mainLinks.filter(item=>item.href!=="/about"&&item.href!=="/feedback").map(item=><Link key={item.href} href={item.href} aria-current={pathname===item.href?"page":undefined}>{item.label}</Link>)}</nav>
     </div>
@@ -219,6 +220,7 @@ export default function HomeDesktop({ startOnDesktop = false, openLetter = false
           <div className={styles.contactBody}>
             <h2 id="contact-title" tabIndex={-1}>Keep in touch</h2>
             <a href={contactHref}><Mail size={21} aria-hidden="true"/><span><strong>Email me</strong><small>{contactEmail}</small></span><ArrowUpRight size={20} aria-hidden="true" /></a>
+            <a href="/partnerships"><span><strong>Work with me</strong><small>Brand partnerships</small></span><ArrowUpRight size={20} aria-hidden="true" /></a>
             <Link href={signupForms.magazine.pagePath}><span><strong>Magazine</strong><small>Join the magazine waitlist</small></span><ArrowUpRight size={20} aria-hidden="true" /></Link>
             <Link href={signupForms.penpals.pagePath}><span><strong>Pen pals</strong><small>Stay in touch by letter or email</small></span><ArrowUpRight size={20} aria-hidden="true" /></Link>
           </div>
