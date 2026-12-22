@@ -14,88 +14,207 @@ function pause(state) {
 pause(reduced.matches);
 motion.onclick = () => pause(!roll.classList.contains("stopped"));
 reduced.addEventListener("change", (e) => pause(e.matches));
-const films = [
-    {
-      file: "nfl-predictive-model",
-      url: "https://www.instagram.com/reel/DRc05k3Epk3/",
-      title: "Build an NFL predictive model in 60 seconds",
-      kind: "AWS partnership",
-      stat: "415K views · 10.4K saves",
-      src: "/begin/reels/nfl-predictive-model.mp4",
-    },
-    {
-      file: "clerk-sign-in",
-      url: "https://www.instagram.com/reel/DZbAJwuB5_I/",
-      title: "Add sign-in to an app with Clerk",
-      kind: "Partnership",
-      stat: "36.8K views · 1.5K saves",
-      src: "/begin/reels/clerk-sign-in.mp4",
-    },
-    {
-      file: "three-web-apps-three-days-lovable",
-      url: "https://www.instagram.com/reel/DIbRSBFAjwm/",
-      title: "Three web apps in three days with Lovable",
-      kind: "Challenge",
-      stat: "100K views · 500 saves",
-      src: "/begin/reels/three-web-apps-three-days-lovable.mp4",
-    },
-    {
-      file: "nvidia",
-      url: "https://www.instagram.com/reel/Da0_BB5yDCV/",
-      title: "What makes a laptop good for AI?",
-      kind: "NVIDIA partnership",
-      stat: "62.3K views · 861 saves",
-      src: "/brand-work/nvidia.mp4",
-    },
-    {
-      file: "codex-huge-update",
-      url: "https://www.instagram.com/reel/DXfaldaDbfc/",
-      title: "What’s new in Codex 2.0",
-      kind: "OpenAI partnership",
-      stat: "4.81M views · 8,405 saves",
-      src: "/begin/reels/codex-huge-update.mp4",
-    },
-    {
-      file: "",
-      url: "https://www.instagram.com/reel/DeQPftFg4ey/",
-      title: "How I edit videos with Codex",
-      kind: "Organic",
-      stat: "115K impressions · 3.7K likes",
-      src: "",
-    },
-    {
-      file: "codex-for-students",
-      url: "https://www.instagram.com/reel/DWgzpR3AKIC/",
-      title: "Free Codex access for students",
-      kind: "OpenAI partnership",
-      stat: "459K views · 653 saves",
-      src: "/begin/reels/codex-for-students.mp4",
-    },
-  ],
-  v = document.querySelector("video");
-function watch(i) {
-  const film = films[i],
-    link = document.createElement("a");
-  link.href = film.url;
+const gallery = get("showcase"),
+  slides = [...gallery.querySelectorAll(".slide")];
+const filters = [...document.querySelectorAll(".by-brand button")];
+const steps = get("steps"),
+  statusText = get("gallery-status");
+const player = get("player"),
+  video = player.querySelector("video");
+const arrows = document.querySelector(".arrows");
+let positions = [],
+  activeIndex = -1;
+function updatePosition() {
+  const current = positions.reduce(
+    (best, x, i) =>
+      Math.abs(x - gallery.scrollLeft) <
+      Math.abs(positions[best] - gallery.scrollLeft)
+        ? i
+        : best,
+    0,
+  );
+  if (current === activeIndex) return;
+  activeIndex = current;
+  [...steps.children].forEach((b, i) =>
+    b.setAttribute("aria-current", String(i === activeIndex)),
+  );
+}
+function positionTo(i) {
+  const idx = (i + positions.length) % positions.length;
+  gallery.scrollTo({
+    left: positions[idx],
+    behavior: reduced.matches ? "instant" : "smooth",
+  });
+}
+function measure() {
+  const shown = slides.filter((s) => !s.hidden),
+    max = Math.max(0, gallery.scrollWidth - gallery.clientWidth);
+  positions = [
+    ...new Set(
+      shown.map((s) => Math.min(max, s.offsetLeft - shown[0].offsetLeft)),
+    ),
+  ];
+  const canScroll = positions.length > 1;
+  arrows.hidden = !canScroll;
+  steps.hidden = !canScroll;
+  steps.replaceChildren(
+    ...positions.map((x, i) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.setAttribute(
+        "aria-label",
+        "Show reel " + (i + 1) + " of " + shown.length,
+      );
+      dot.onclick = () => positionTo(i);
+      return dot;
+    }),
+  );
+  activeIndex = -1;
+  updatePosition();
+}
+get("back").onclick = () => positionTo(activeIndex - 1);
+get("forward").onclick = () => positionTo(activeIndex + 1);
+gallery.addEventListener("scroll", updatePosition, { passive: true });
+new ResizeObserver(measure).observe(gallery);
+// Touch and trackpads scroll natively. Only capture a mouse after a real drag.
+let drag;
+gallery.addEventListener("pointerdown", (e) => {
+  if (e.pointerType !== "mouse" || e.button !== 0 || positions.length < 2)
+    return;
+  e.stopPropagation();
+  drag = { x: e.clientX, left: gallery.scrollLeft, index: activeIndex };
+});
+gallery.addEventListener("pointermove", (e) => {
+  if (!drag || e.pointerType !== "mouse") return;
+  const dx = drag.x - e.clientX;
+  if (!gallery.hasPointerCapture(e.pointerId)) {
+    if (Math.abs(dx) < 7) return;
+    gallery.setPointerCapture(e.pointerId);
+    gallery.classList.add("dragging");
+    clearPreview();
+  }
+  gallery.scrollLeft = drag.left + dx;
+});
+function finishDrag(e) {
+  if (!drag || e.pointerType !== "mouse") return;
+  const start = drag;
+  drag = null;
+  if (!gallery.classList.contains("dragging")) return;
+  updatePosition();
+  const dx = start.x - e.clientX;
+  const target =
+    start.index === activeIndex && Math.abs(dx) > 50
+      ? start.index + Math.sign(dx)
+      : activeIndex;
+  gallery.classList.remove("dragging");
+  positionTo(Math.max(0, Math.min(positions.length - 1, target)));
+}
+gallery.addEventListener("pointerleave", (e) => {
+  if (!gallery.hasPointerCapture(e.pointerId)) finishDrag(e);
+});
+gallery.addEventListener("pointerup", finishDrag);
+gallery.addEventListener("pointercancel", finishDrag);
+gallery.addEventListener("keydown", (event) => {
+  if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+  event.preventDefault();
+  const buttons = slides
+    .filter((s) => !s.hidden)
+    .map((s) => s.querySelector(".film"));
+  const jump = event.key === "ArrowLeft" ? -1 : 1;
+  const idx =
+    (buttons.indexOf(document.activeElement) + jump + buttons.length) %
+    buttons.length;
+  buttons[idx].focus({ preventScroll: true });
+  buttons[idx].scrollIntoView({
+    inline: "nearest",
+    block: "nearest",
+    behavior: reduced.matches ? "instant" : "smooth",
+  });
+});
+filters.forEach(
+  (button) =>
+    (button.onclick = () => {
+      clearPreview();
+      const choice = button.textContent.trim();
+      filters.forEach((b) =>
+        b.setAttribute("aria-pressed", String(b === button)),
+      );
+      for (const slide of slides)
+        slide.hidden = choice !== "All" && slide.dataset.brand !== choice;
+      const total = slides.filter((s) => !s.hidden).length;
+      gallery.classList.toggle("solo", total === 1);
+      gallery.scrollLeft = 0;
+      measure();
+      statusText.textContent =
+        total +
+        (total === 1 ? " reel" : " reels") +
+        (choice === "All" ? "" : " featuring " + choice);
+      if (!reduced.matches)
+        gallery.animate(
+          [
+            { opacity: 0.55, transform: "translateY(7px)" },
+            { opacity: 1, transform: "none" },
+          ],
+          { duration: 240, easing: "ease-out" },
+        );
+    }),
+);
+const hover = matchMedia("(hover:hover) and (pointer:fine)");
+function clearPreview() {
+  const prev = gallery.querySelector(".teaser");
+  if (prev) {
+    prev.pause();
+    prev.removeAttribute("src");
+    prev.load();
+    prev.remove();
+  }
+}
+function watch(film) {
+  clearPreview();
+  const link = document.createElement("a");
+  link.href = film.dataset.instagram;
   link.target = "_blank";
   link.rel = "noopener noreferrer";
   link.textContent = "View on Instagram ↗";
-  get("filmName").textContent = film.title;
+  get("filmName").textContent = film.querySelector("strong").textContent;
   get("watchInfo").replaceChildren(
-    film.stat + (film.file === "nvidia" ? " · Sep 5, 2026" : ""),
+    film.querySelector(".numbers").textContent,
     document.createElement("br"),
     link,
   );
-  v.poster = document.querySelectorAll(".feature .preview, .clip img")[i].src;
-  v.src = film.src;
-  get("player").showModal();
-  v.play().catch(() => {});
+  video.poster = film.querySelector(".cover").src;
+  video.src = film.dataset.src;
+  player.showModal();
+  video.play().catch(() => {});
 }
-get("player").onclose = () => {
-  v.pause();
-  v.removeAttribute("src");
-  v.load();
+for (const film of gallery.querySelectorAll("[data-src]")) {
+  film.onclick = () => watch(film);
+  film.addEventListener("pointerenter", () => {
+    if (!hover.matches || reduced.matches || player.open) return;
+    clearPreview();
+    const teaser = document.createElement("video");
+    teaser.className = "teaser";
+    teaser.muted = true;
+    teaser.playsInline = true;
+    teaser.setAttribute("aria-hidden", "true");
+    teaser.src = film.dataset.src + "#t=0,4";
+    film.querySelector(".art").append(teaser);
+    teaser.onplaying = () => teaser.classList.add("ready");
+    teaser.play().catch(() => teaser.remove());
+  });
+  film.addEventListener("pointerleave", clearPreview);
+}
+get("close-video").onclick = () => player.close();
+player.addEventListener("click", (event) => {
+  if (event.target === player) player.close();
+});
+player.onclose = () => {
+  video.pause();
+  video.removeAttribute("src");
+  video.load();
 };
+measure();
+
 const done = get("confirmation"),
   submit = form.querySelector("[type=submit]"),
   problem = get("problem");
