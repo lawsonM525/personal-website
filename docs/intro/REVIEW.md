@@ -15,7 +15,8 @@ which Michelle explicitly deferred until she records the VSL. No placeholder pla
 
 Verified portrait: `/begin/michelle-portrait.jpeg`, the same original used in the
 OpenAI and LinkedIn Learning pitch pages. No generated likeness. Desktop aligns the
-photo to its top; mobile displays the entire original photo without a fade or crop.
+photo to its top; mobile displays the entire original photo without cropping, blended into the ivory
+page only at its background edges. The top blend ends above the hair.
 
 ## Navigation and behavior
 

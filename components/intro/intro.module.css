@@ -26,3 +26,11 @@
  .portrait:after{display:none}
  .photoLayout{align-content:start}
 }
+/* The mobile portrait belongs to the page, not a separate rectangular card.
+   Its original aspect ratio keeps the head intact. The top blend ends within
+   the first 5% of background, above the hair in the verified source photo. */
+@media(max-width:760px){
+ .photoCopy{padding-bottom:20px}
+ .portrait{margin:0;overflow:hidden}
+ .portrait:after{display:block;background:linear-gradient(180deg,var(--ivory) 0%,transparent 5%,transparent 84%,var(--ivory) 100%),linear-gradient(90deg,var(--ivory) 0%,transparent 7%,transparent 94%,var(--ivory) 100%)}
+}
