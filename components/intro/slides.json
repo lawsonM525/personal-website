@@ -1,0 +1,725 @@
+[
+  {
+    "number": 1,
+    "title": "Welcome to Michelle’s Computer.",
+    "subtitle": "Here’s how we’d work together.",
+    "points": [
+      "From the first email to the final results."
+    ],
+    "chapter": "hello",
+    "kind": "hero",
+    "notes": [
+      "Hey, I’m Michelle. Thanks for reaching out about working together.",
+      "Here’s a short video on how we’d work together, first email to final results.",
+      "Press play, and let’s get into it."
+    ],
+    "reading": [
+      "Hey, I’m Michelle. Thanks for your interest in working together. This is a walkthrough of how we work, from the first email to the final results."
+    ]
+  },
+  {
+    "number": 2,
+    "title": "Here’s how brands use my channel.",
+    "subtitle": "Reach young builders. See the process. Choose your package.",
+    "points": [
+      "How brands use my channel to reach young builders.",
+      "What a campaign looks like, from first email to final results.",
+      "Which of my three packages fits you."
+    ],
+    "chapter": "hello",
+    "kind": "agenda",
+    "notes": [
+      "In this video, here’s what you’re going to get.",
+      "One. How brands use my channel to reach young, ambitious builders and learners who actually use the tools they see.",
+      "Two. What it looks like to run a campaign with me, from first email to final results.",
+      "Three. Which of my three packages fits your goal. About nine minutes, okay?"
+    ],
+    "reading": [
+      "You’ll see how brands use my channel to reach young, ambitious builders and learners who use the tools they discover. Then we’ll walk through the campaign process and the three partnership packages."
+    ]
+  },
+  {
+    "number": 3,
+    "title": "Hey, I’m Michelle.",
+    "subtitle": "Computer science → teaching online → a creator business.",
+    "points": [
+      "I studied computer science.",
+      "I started sharing what I learned on TikTok.",
+      "It grew into a business built on explaining what I learn."
+    ],
+    "chapter": "about",
+    "kind": "portrait",
+    "notes": [
+      "Quick context on me, so you know who you’re talking to.",
+      "I studied computer science.",
+      "I liked teaching and talking about what I was learning, so I started posting it on TikTok.",
+      "That grew into a full creator business, built on explaining what I learn."
+    ],
+    "reading": [
+      "I started posting on TikTok because I liked teaching and talking about what I was learning in computer science. That grew into a creator business built on explaining what I learn."
+    ]
+  },
+  {
+    "number": 4,
+    "title": "I build with the tools I talk about.",
+    "subtitle": "Tech and human, at the same time.",
+    "points": [
+      "By day, I’m an AI engineer.",
+      "I code and build with the tools I make content about.",
+      "I use the product before I make the video."
+    ],
+    "chapter": "about",
+    "kind": "coding",
+    "notes": [
+      "Here’s what I do today.",
+      "By day, I’m an AI engineer.",
+      "I code. I build with the same tools I make content about.",
+      "So I don’t read the press release. I use the product before I make the video.",
+      "That’s why I can speak tech and human at the same time."
+    ],
+    "reading": [
+      "I work with the same tools I make content about. Using a product before making the video helps me explain both the technology and what it means for the person using it."
+    ]
+  },
+  {
+    "number": 5,
+    "title": "What I make for brands.",
+    "subtitle": "One idea. Across the places my audience spends time.",
+    "points": [
+      "Instagram Reels: the hero piece.",
+      "Cross-posts: TikTok, LinkedIn and Stories.",
+      "A script you approve before filming.",
+      "A finished video you approve before posting."
+    ],
+    "chapter": "about",
+    "kind": "reel",
+    "notes": [
+      "And here’s what I actually make for brands.",
+      "Instagram Reels, the hero piece.",
+      "Cross-posted to TikTok, LinkedIn, and Stories, so one idea reaches every platform my audience uses.",
+      "Every one starts with a script you approve.",
+      "And you see the finished video before it goes live."
+    ],
+    "reading": [
+      "Instagram Reels are the hero piece, with cross-posting to TikTok, LinkedIn and Stories depending on the agreed package. Every campaign starts with a script you approve, and you see the finished video before it goes live."
+    ]
+  },
+  {
+    "number": 6,
+    "title": "Made to work as an ad.",
+    "subtitle": "Organic storytelling. Room for paid amplification.",
+    "points": [
+      "Brands often put ad spend behind my posts.",
+      "Some of my best-performing brand posts are boosted.",
+      "I create with both organic and paid distribution in mind."
+    ],
+    "chapter": "about",
+    "kind": "ad",
+    "notes": [
+      "One more thing about how my content gets used.",
+      "Brands often put ad spend behind my posts. That’s called paid usage.",
+      "Some of my best-performing brand posts are the ones brands have boosted.",
+      "So I make every piece to work as an ad, not just as a post."
+    ],
+    "reading": [
+      "Brands often put ad spend behind my posts. Some of my best-performing brand posts have been boosted, so I think about how each piece can work as an ad as well as an organic post. Paid usage is licensed separately according to your package."
+    ]
+  },
+  {
+    "number": 7,
+    "title": "A team behind the camera.",
+    "subtitle": "You’ll know who’s doing what.",
+    "points": [
+      "Editor: gives your video a real edit.",
+      "Brand manager: handles communication.",
+      "Michelle: writes, films and approves."
+    ],
+    "chapter": "about",
+    "kind": "team",
+    "notes": [
+      "And I don’t do this alone.",
+      "I have an editor, so your video gets a real edit.",
+      "And a manager who handles brand communication, so you always have someone to reach.",
+      "I write, film, and approve. My team keeps it moving."
+    ],
+    "reading": [
+      "I have an editor and a manager who handles brand communication. I write, film and approve; my team keeps the campaign moving and gives you someone to reach throughout the process."
+    ]
+  },
+  {
+    "number": 8,
+    "title": "Brands who’ve trusted me.",
+    "subtitle": "AI, enterprise software and finance.",
+    "points": [
+      "OpenAI",
+      "Claude",
+      "NVIDIA",
+      "LinkedIn",
+      "Santander"
+    ],
+    "chapter": "about",
+    "kind": "brands",
+    "notes": [
+      "That’s why brands in AI, enterprise software, and finance have trusted me.",
+      "OpenAI.",
+      "Claude.",
+      "NVIDIA.",
+      "LinkedIn.",
+      "Santander.",
+      "Multi-post campaigns, with names you’d recognize. I’ve seen what lands, and what just clogs the feed.",
+      "And every deal I signed this year started with a brand reaching out to me."
+    ],
+    "reading": [
+      "I’ve worked on multi-post campaigns with brands across AI, enterprise software and finance. Those projects have taught me what lands with my audience and what gets lost in the feed.",
+      "Every deal I signed this year started with a brand reaching out to me."
+    ]
+  },
+  {
+    "number": 9,
+    "title": "You don’t need another pretty post.",
+    "subtitle": "Watched. Shared. Technically accurate.",
+    "points": [
+      "Content that gets watched and shared, not just shipped.",
+      "Messaging that’s accurate and makes sense to Gen Z.",
+      "Campaigns you can defend with real metrics."
+    ],
+    "chapter": "why",
+    "kind": "outcomes",
+    "notes": [
+      "If you’re anything like the marketers I work with, you don’t need another pretty post.",
+      "You need content that actually gets watched and shared, not just shipped.",
+      "Messaging that’s technically accurate and makes sense to Gen Z.",
+      "And campaigns you can defend to your team with real metrics, not vibes."
+    ],
+    "reading": [
+      "You need content that gets watched and shared, messaging that is technically accurate and understandable, and a campaign you can explain to your team with real metrics."
+    ]
+  },
+  {
+    "number": 10,
+    "title": "Most creator campaigns fall down.",
+    "subtitle": "The creator doesn’t understand the product, the audience, or both.",
+    "points": [
+      "The content quietly underperforms.",
+      "The report can’t say why."
+    ],
+    "chapter": "why",
+    "kind": "problem",
+    "notes": [
+      "Here’s the thing.",
+      "Most creator campaigns fall down.",
+      "Because the creator doesn’t deeply understand the product, or the audience, or both.",
+      "So you get nice-looking content that quietly underperforms, and a report that doesn’t really tell you what happened."
+    ],
+    "reading": [
+      "When a creator doesn’t understand the product or the audience, polished content can still underperform. A report that doesn’t explain what happened makes it harder to learn from the campaign."
+    ]
+  },
+  {
+    "number": 11,
+    "title": "The old way.",
+    "subtitle": "A lot of effort. Not enough clarity.",
+    "points": [
+      "Random inbound or outreach.",
+      "A media kit, a rate, endless email.",
+      "A rushed brief and script. Several revisions.",
+      "The post goes live. Then silence."
+    ],
+    "chapter": "why",
+    "kind": "steps",
+    "notes": [
+      "Here’s the old way brands usually work with creators.",
+      "One. Random inbound, or random outreach.",
+      "Two. A media kit, a rate, and a lot of back-and-forth email.",
+      "Three. A rushed brief, a rushed script, several revisions.",
+      "Four. The post goes live. Maybe you get a screenshot. Then… silence."
+    ],
+    "reading": [
+      "Too often, a campaign starts with random outreach, gets caught in email and revisions, then ends as soon as the post goes live. The follow-through matters as much as the creative."
+    ]
+  },
+  {
+    "number": 12,
+    "title": "Three familiar headaches.",
+    "subtitle": "Internal time. Short-lived impact. Unclear results.",
+    "points": [
+      "Hand-holding: explaining every line of copy.",
+      "Spike and disappear: one-off posts without continuity.",
+      "No clean answer: what did this creator partnership do?"
+    ],
+    "chapter": "why",
+    "kind": "team",
+    "notes": [
+      "That leads to a few familiar headaches.",
+      "You burn internal time hand-holding creators through every line of copy.",
+      "You launch one-off posts that spike and disappear, with no continuity.",
+      "And when your boss asks, “What did we actually get from this creator?”, you don’t have a clean, confident answer."
+    ],
+    "reading": [
+      "Your team spends time hand-holding, a one-off post spikes and disappears, and you’re left without a clear answer when someone asks what the partnership delivered."
+    ]
+  },
+  {
+    "number": 13,
+    "title": "“We should be getting more from this budget.”",
+    "subtitle": "You’re not alone.",
+    "points": [],
+    "chapter": "why",
+    "kind": "quote",
+    "notes": [
+      "So let me say this out loud.",
+      "If you’ve ever thought, “We should be getting more from this budget”…",
+      "…you’re not alone."
+    ],
+    "reading": [
+      "If you’ve wondered whether your creator budget should be doing more, that’s the problem this process is designed to address."
+    ]
+  },
+  {
+    "number": 14,
+    "title": "The new way.",
+    "subtitle": "From a 15-minute fit call to a partnership you can measure.",
+    "points": [
+      "Discovery",
+      "Strategy",
+      "Production",
+      "Recap",
+      "Partnership"
+    ],
+    "chapter": "process",
+    "kind": "process",
+    "notes": [
+      "Here’s the new way I’d like to work with you instead.",
+      "1. Discovery. A 15-minute fit call.",
+      "2. Strategy. Angle, hook, script.",
+      "3. Production. Shoot, edit, post.",
+      "4. Recap. Real metrics, live.",
+      "5. Partnership. Stay in front of them."
+    ],
+    "reading": [
+      "We start by getting clear on the goal, build and approve the creative together, then review the results. A longer partnership is an option when there’s a good fit."
+    ]
+  },
+  {
+    "number": 15,
+    "title": "01. Discovery.",
+    "subtitle": "A 15-minute fit call.",
+    "points": [
+      "Clarify your objective.",
+      "Awareness, trust, sign-ups, usage—or something else.",
+      "Decide what success should look like together."
+    ],
+    "chapter": "process",
+    "kind": "discovery",
+    "notes": [
+      "Step one.",
+      "Step one is a 15-minute discovery and fit call.",
+      "We clarify your objective.",
+      "Awareness, trust, sign-ups, usage, or something else. Okay?"
+    ],
+    "reading": [
+      "A short discovery call helps us understand your objective: awareness, trust, sign-ups, product usage or something else. We use that objective to guide the creative and the recap."
+    ]
+  },
+  {
+    "number": 16,
+    "title": "02. Strategy & scripting.",
+    "subtitle": "A script you approve before I film.",
+    "points": [
+      "We map the angle, hook and examples.",
+      "Native to my audience. Accurate to your product.",
+      "One round of script feedback is included."
+    ],
+    "chapter": "process",
+    "kind": "script",
+    "notes": [
+      "Step two.",
+      "My team and I map the angle, the hook, and the examples.",
+      "So the content feels native to my audience.",
+      "And accurate to your product.",
+      "I write the script and send it to you. You approve it before I film. One round of script feedback is included."
+    ],
+    "reading": [
+      "My team and I map the angle, hook and examples so the content feels native to my audience and accurate to your product. I write the script and send it for approval before filming. One round of script feedback is included."
+    ]
+  },
+  {
+    "number": 17,
+    "title": "03. Production & posting.",
+    "subtitle": "Live, on schedule.",
+    "points": [
+      "We shoot and edit.",
+      "You approve the finished video.",
+      "It posts on our agreed platforms.",
+      "One light edit pass is included."
+    ],
+    "chapter": "process",
+    "kind": "production",
+    "notes": [
+      "Step three.",
+      "We shoot and edit.",
+      "You see the video and approve it before it goes live.",
+      "Then it posts on the platforms we agreed on.",
+      "On time. One light edit pass is included, okay?"
+    ],
+    "reading": [
+      "After shooting and editing, you review the finished video before it goes live. It posts on the agreed platforms and timeline. One light edit pass is included."
+    ]
+  },
+  {
+    "number": 18,
+    "title": "04. The recap call.",
+    "subtitle": "We walk through the performance together.",
+    "points": [
+      "Views and completion rate.",
+      "Engagement, saves and shares.",
+      "Clicks or code usage, where applicable.",
+      "Real audience feedback."
+    ],
+    "chapter": "process",
+    "kind": "recap",
+    "notes": [
+      "Step four is my favorite. The recap call.",
+      "After the post, we hop on a short feedback call, and I walk you through performance.",
+      "Views and completion rate.",
+      "Engagement, saves, and shares.",
+      "Clicks or code usage, where it applies.",
+      "And real audience feedback."
+    ],
+    "reading": [
+      "After posting, we have a short feedback call to walk through the results. Where the campaign supports it, that includes clicks or code usage alongside viewing, engagement and audience feedback."
+    ]
+  },
+  {
+    "number": 19,
+    "title": "You see the thinking.",
+    "subtitle": "Real examples, on the call.",
+    "points": [
+      "The scripts we used.",
+      "Patterns in the comments.",
+      "Completion rates.",
+      "What we changed between posts."
+    ],
+    "chapter": "process",
+    "kind": "evidence",
+    "notes": [
+      "And here’s what makes this different.",
+      "On the recap call I’ll show you real examples: the scripts we used.",
+      "The comment patterns.",
+      "The completion rates.",
+      "And what we changed between posts to improve results.",
+      "You’re not guessing. You see the thinking."
+    ],
+    "reading": [
+      "On the recap call, I’ll show the scripts, comment patterns, completion rates and the changes we made between posts. You can see the decisions behind the work as well as the results."
+    ]
+  },
+  {
+    "number": 20,
+    "title": "05. Grow into a partnership.",
+    "subtitle": "Stay in front of them.",
+    "points": [
+      "If it’s a fit, we go multi-month.",
+      "Your first campaign is credited toward it.",
+      "Better economics for a longer commitment.",
+      "Consistent presence, beyond a single post."
+    ],
+    "chapter": "process",
+    "kind": "partnership",
+    "notes": [
+      "Step five.",
+      "Step five. If it’s a fit, we talk about a multi-month ambassador campaign.",
+      "What you paid for your first campaign is credited toward it.",
+      "So you get a better rate for locking in, not extra work.",
+      "And you stay consistently in front of this audience, instead of popping in once."
+    ],
+    "reading": [
+      "If we’re a good fit, we can discuss a multi-month ambassador campaign. Your first campaign is credited toward that partnership, with better per-post economics for a longer commitment."
+    ]
+  },
+  {
+    "number": 21,
+    "title": "Three ways to plug in.",
+    "subtitle": "We’ll choose around your goal, timeline and budget.",
+    "points": [
+      "A campaign bundle.",
+      "A multi-platform launch.",
+      "One hero Reel."
+    ],
+    "chapter": "packages",
+    "kind": "introPackages",
+    "notes": [
+      "Now, the practical part.",
+      "Most brands plug into one of three options.",
+      "I’ll recommend one on our call, based on your goal, timeline, and budget."
+    ],
+    "reading": [
+      "Most brands choose one of three options. I’ll recommend a package based on your goal, timeline and budget."
+    ]
+  },
+  {
+    "number": 22,
+    "title": "Pick your package.",
+    "subtitle": "The scope, platforms and usage window, together.",
+    "points": [],
+    "chapter": "packages",
+    "kind": "packages",
+    "notes": [
+      "Here are the three. I always start with the biggest one.",
+      "Package C. The campaign bundle. Two Reels, cross-posted to TikTok, LinkedIn, and Stories, with 90 days of usage. $43,200.",
+      "Package B. The multi-platform launch. One Reel, plus a TikTok and LinkedIn post, with 30 days of usage. $21,600. This is the most common choice for serious launches.",
+      "Package A. One hero Reel, no usage rights. Great for testing my audience. $8,000."
+    ],
+    "reading": [
+      "Package C includes two Reels cross-posted to TikTok, LinkedIn and Stories, with 90 days of paid usage. Package B includes one Reel plus TikTok and LinkedIn posts, with 30 days of paid usage. Package A is a single hero Reel with no paid usage rights.",
+      "The multi-platform launch is the most common choice for serious launches in this offering."
+    ]
+  },
+  {
+    "number": 23,
+    "title": "What paid usage means.",
+    "subtitle": "Organic posting is included in every package.",
+    "points": [
+      "Paid usage means running the content as an ad, from my handle or yours.",
+      "It’s licensed for a defined window.",
+      "A: no paid usage. B: 30 days. C: 90 days."
+    ],
+    "chapter": "packages",
+    "kind": "usage",
+    "notes": [
+      "Quick note on paid usage, since it’s where most questions come from.",
+      "Organic posting is included in every package.",
+      "Paid usage means running the content as an ad, from my handle or yours.",
+      "It’s licensed for a window. None on A, 30 days on B, 90 days on C."
+    ],
+    "reading": [
+      "Organic posting is included in every package. Paid usage is permission to run the content as an ad from my handle or yours, for the agreed licensing window."
+    ]
+  },
+  {
+    "number": 24,
+    "title": "How we fit your budget.",
+    "subtitle": "Adjust the scope around what matters.",
+    "points": [
+      "Same deliverables, same rate.",
+      "Smaller budget? Fewer posts or platforms.",
+      "More budget? Add deliverables at the same rate.",
+      "Consistent pricing across partners."
+    ],
+    "chapter": "details",
+    "kind": "budget",
+    "notes": [
+      "People ask, can we negotiate your rates?",
+      "I don’t discount rates for the same deliverables.",
+      "If you need to hit a different budget, we adjust scope: fewer posts, fewer platforms.",
+      "If you have more budget, we add deliverables at the same rate.",
+      "That keeps pricing fair across every partner I work with."
+    ],
+    "reading": [
+      "I don’t discount the same deliverables. To meet a different budget, we adjust the scope: fewer posts or platforms, or additional deliverables at the same rate. This keeps pricing consistent across partners."
+    ]
+  },
+  {
+    "number": 25,
+    "title": "From brief to live.",
+    "subtitle": "Standard campaigns: two to three weeks.",
+    "points": [
+      "Signed brief.",
+      "Script approved.",
+      "Video approved, then live.",
+      "Faster timelines need a rush fee and a clear brief."
+    ],
+    "chapter": "details",
+    "kind": "timeline",
+    "notes": [
+      "What about timing?",
+      "It starts with a signed brief.",
+      "Then you approve the script.",
+      "Then you approve the video, and it goes live.",
+      "Standard campaigns run two to three weeks. Faster is possible with a rush fee and a very clear brief."
+    ],
+    "reading": [
+      "Standard campaigns run two to three weeks, beginning with a signed brief and proceeding through script and video approval. A faster schedule may be possible with a rush fee and a clear brief."
+    ]
+  },
+  {
+    "number": 26,
+    "title": "What’s included.",
+    "subtitle": "Clear feedback stages.",
+    "points": [
+      "One round of script feedback before filming.",
+      "One light edit pass after the first cut: minor tweaks, not reshoots.",
+      "If I misread the brief, the extra work is on me.",
+      "If the brief changes, we scope it together."
+    ],
+    "chapter": "details",
+    "kind": "revisions",
+    "notes": [
+      "And revisions.",
+      "One round of script feedback before filming.",
+      "One light edit pass after the first cut. Minor tweaks, not reshoots.",
+      "If I misread the brief, the extra work is on me. If the brief changes, we scope it together."
+    ],
+    "reading": [
+      "One round of script feedback is included before filming. The light edit pass covers minor tweaks to the first cut, not reshoots. If I misread the brief, the extra work is on me; if the brief changes, we agree on the additional scope together."
+    ]
+  },
+  {
+    "number": 27,
+    "title": "We adjust, not shrug.",
+    "subtitle": "Learn from the first post.",
+    "points": [
+      "Review the angle, timing, offer and creative.",
+      "Get a concrete adjustment plan when results fall below expectations.",
+      "Run a multi-post test where it makes sense.",
+      "Optimize for long-term performance."
+    ],
+    "chapter": "details",
+    "kind": "results",
+    "notes": [
+      "What if the content underperforms?",
+      "Sometimes the first post is about learning: angle, timing, offer, and creative.",
+      "If results come in below expectations, I bring you a concrete adjustment plan for the next post.",
+      "And where it makes sense, we run a multi-post test.",
+      "So we optimize for long-term performance, not one-off luck. Okay?"
+    ],
+    "reading": [
+      "Sometimes a first post is about learning which angle, timing, offer and creative work best. If results come in below expectations, I bring a concrete adjustment plan for the next post. A multi-post test can help us improve over time."
+    ]
+  },
+  {
+    "number": 28,
+    "title": "Start with a test.",
+    "subtitle": "Build a baseline before committing to more.",
+    "points": [
+      "Begin with a one-off or small bundle.",
+      "Establish fit and baseline metrics.",
+      "If we’re both happy, consider a multi-month partnership."
+    ],
+    "chapter": "details",
+    "kind": "test",
+    "notes": [
+      "Can you start with a test before committing to more? Yes.",
+      "Most partners start with a one-off or a small bundle.",
+      "That sets fit and baseline metrics.",
+      "If we’re both happy, I’ll propose a multi-month package, with better per-post economics for the longer commitment."
+    ],
+    "reading": [
+      "Most partners begin with a one-off or a small bundle to establish fit and baseline metrics. If we’re both happy, I can propose a multi-month package with better per-post economics for the longer commitment."
+    ]
+  },
+  {
+    "number": 29,
+    "title": "Who I’m best for.",
+    "subtitle": "Complex but useful? That’s ideal.",
+    "points": [
+      "Tech & AI",
+      "Productivity",
+      "Education",
+      "Finance"
+    ],
+    "chapter": "fit",
+    "kind": "fit",
+    "notes": [
+      "So who am I a good fit for?",
+      "Tech and AI.",
+      "Productivity tools.",
+      "Education.",
+      "And finance.",
+      "Products that help young, ambitious people learn faster, build more, or advance their careers. If your product is complex but useful, that’s ideal."
+    ],
+    "reading": [
+      "The strongest fit is a useful product that helps young, ambitious people learn faster, build more or advance their careers. Complex products can make especially good educational stories."
+    ]
+  },
+  {
+    "number": 30,
+    "title": "90 days from now.",
+    "subtitle": "A partnership you can explain with confidence.",
+    "points": [
+      "Regular presence in front of young builders.",
+      "A clear record of the work, performance and learning.",
+      "“Here’s exactly what this partnership did for us.”"
+    ],
+    "chapter": "fit",
+    "kind": "future",
+    "notes": [
+      "Here’s what this looks like 90 days from now, if we work together.",
+      "Your brand shows up regularly in front of young builders who actually care about this space.",
+      "You have a clean record of what we posted, how it performed, and what we learned.",
+      "And internally, you can say, “Here’s exactly what this creator partnership did for us.”"
+    ],
+    "reading": [
+      "The aim is a regular presence with an interested audience and a clean record of what we published, how it performed and what we learned. You should be able to explain the partnership’s contribution internally."
+    ]
+  },
+  {
+    "number": 31,
+    "title": "The easiest creator partnership on your roster.",
+    "subtitle": "Thoughtful from the first brief to the performance recap.",
+    "points": [],
+    "chapter": "fit",
+    "kind": "quote",
+    "notes": [
+      "My job is simple.",
+      "To make this the easiest, most thoughtful creator partnership on your roster."
+    ],
+    "reading": [
+      "My job is to make this the easiest, most thoughtful creator partnership on your roster."
+    ]
+  },
+  {
+    "number": 32,
+    "title": "Your next step: a package and a number.",
+    "subtitle": "Reply with A, B or C and how many videos you’re considering.",
+    "points": [
+      "Reply to the email that brought you here with A, B or C and a number.",
+      "Or ask the team to arrange a 15-minute call."
+    ],
+    "chapter": "next",
+    "kind": "contact",
+    "notes": [
+      "Next step is simple.",
+      "One. Reply to the email you got this video in with A, B, or C, and the number of videos you’re considering.",
+      "For example, “B, 3 videos.”",
+      "Two. Or, if you prefer, use the link below to book a 15-minute call with me."
+    ],
+    "reading": [
+      "Reply to the email that brought you here with a package letter and the number of videos you’re considering—for example, “B, 3 videos.” You can also email the team to arrange a 15-minute call."
+    ]
+  },
+  {
+    "number": 33,
+    "title": "“B, 3 videos.”",
+    "subtitle": "I’ll come to our call with a draft plan and a ballpark quote.",
+    "points": [],
+    "chapter": "next",
+    "kind": "example",
+    "notes": [
+      "And here’s why I ask you to reply with a letter and a number.",
+      "If you reply with your letter and number, I’ll know you watched this.",
+      "And I’ll come to the call with a draft plan and a ballpark quote ready for you."
+    ],
+    "reading": [
+      "Your preferred package and quantity help me arrive at the call with a draft plan and a ballpark quote. Include your product, campaign goal and timing if you already know them."
+    ]
+  },
+  {
+    "number": 34,
+    "title": "Let’s make something people use.",
+    "subtitle": "Thanks for getting to know how we work.",
+    "points": [
+      "Reply with your package, or arrange a call."
+    ],
+    "chapter": "next",
+    "kind": "thanks",
+    "notes": [
+      "That’s it from me.",
+      "Thanks for watching. I’m excited to work with you.",
+      "Reply with your letter, or book the call."
+    ],
+    "reading": [
+      "Thanks for taking the time to read. I’m excited to hear about your product and what you’d like to make together."
+    ]
+  }
+]
