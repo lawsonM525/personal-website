@@ -2,7 +2,12 @@
 
 import { useEffect, useRef, useState } from "react"
 import { ExplorerIcon, type ExplorerIconKind } from "@/components/explore/explorer-icon"
-import slides from "./slides.json"
+import { HomeHeader } from "@/components/homepage/home-desktop"
+import { ComputerSoundProvider } from "@/components/homepage/computer-sounds"
+import sourceCopy from "./source-copy.json"
+
+type Slide = {n:number; title:string; text?:string[]; groups?:string[][]; brands?:string[]; callout?:string[]; action?:string}
+const slides:Slide[]=sourceCopy
 import styles from "./intro.module.css"
 
 const chapters: {id:string; label:string; start:number; icon:ExplorerIconKind}[] = [
@@ -15,33 +20,64 @@ const chapters: {id:string; label:string; start:number; icon:ExplorerIconKind}[]
   {id:"fit",label:"The fit",start:29,icon:"magazine"},
   {id:"next",label:"Let’s talk",start:32,icon:"penpals"},
 ]
-const packages = [
-  {letter:"C",name:"The campaign bundle",price:"$43,200",lines:["2 Reels","Cross-posted to TikTok, LinkedIn and Stories","90 days of paid usage"]},
-  {letter:"B",name:"The multi-platform launch",price:"$21,600",lines:["1 Reel","A TikTok and LinkedIn post","30 days of paid usage"]},
-  {letter:"A",name:"The hero Reel",price:"$8,000",lines:["1 Reel","One focused introduction to the audience","No paid usage rights"]},
-]
-const photos:Record<string,{src:string;alt:string}> = {
-  portrait:{src:"/begin/michelle-photos/michelle-yellow-sweater-portrait.jpeg",alt:"Michelle wearing a yellow sweater"},
-  coding:{src:"/begin/michelle-photos/michelle-coding-bandana.jpeg",alt:"Michelle working at her computer"},
-  discovery:{src:"/begin/michelle-photos/speaking-panel.jpeg",alt:"Michelle speaking on a panel"},
-  production:{src:"/begin/michelle-photos/michelle-speaking-pink-scarf.jpeg",alt:"Michelle speaking, wearing a pink scarf"},
-  partnership:{src:"/begin/michelle-photos/michelle-at-openai-office.jpeg",alt:"Michelle at the OpenAI office"},
+const stageIcons:ExplorerIconKind[]=["paper","paint","terminal","folder","penpals"]
+const chapterFor=(n:number)=>[...chapters].reverse().find(ch=>n>=ch.start)!
+function Portrait({priority=false}:{priority?:boolean}) {
+  return <div className={styles.portrait}><img src="/begin/michelle-portrait.jpeg" alt="Michelle Lawson wearing white, photographed outdoors" loading={priority?"eager":"lazy"} fetchPriority={priority?"high":"auto"}/></div>
 }
-const callouts:Record<number,{label:string;text:string}> = {
-  4:{label:"The edge",text:"Tech and human, at the same time."},
-  15:{label:"Fit call",text:"15 minutes to get clear on your goal."},
-  16:{label:"Deliverable",text:"A script you approve before I film."},
-  17:{label:"Deliverable",text:"Live, on schedule."},
-  19:{label:"Not guesses",text:"Real examples, on the call."},
-  20:{label:"One-off vs. partner",text:"Popping in once → showing up all quarter."},
+function Lines({slide}:{slide:Slide}) {
+  return <div className={styles.lines}>{slide.text?.map((line,i)=><p key={line}><span className={styles.lineNumber} aria-hidden="true">{String(i+1).padStart(2,'0')}</span>{line}</p>)}</div>
+}
+function Callout({slide}:{slide:Slide}) {
+  if(!slide.callout)return null
+  return <aside className={styles.callout}>
+    {![3,11,15,20,23].includes(slide.n)&&<ExplorerIcon kind={slide.n===17?'terminal':slide.n===4?'paint':'paper'} size={76}/>}
+    <span className={styles.calloutLabel}>{slide.callout[0]}</span>
+    {slide.callout.slice(1).map((line,i)=><strong key={line} className={slide.n===15&&i===0?styles.bigNumber:undefined}>{line}</strong>)}
+  </aside>
+}
+function Groups({slide}:{slide:Slide}) {
+  const timeline=[11,14,25].includes(slide.n)
+  return <div className={`${styles.groups} ${timeline?styles.timeline:''} ${slide.n===22?styles.packages:''} ${[18,29].includes(slide.n)?styles.quad:''}`} style={{'--columns':slide.groups?.length} as React.CSSProperties}>
+    {slide.groups?.map((g,i)=>{
+      const content=<>
+        {timeline&&<span className={styles.milestone} aria-hidden="true">{String(i+1).padStart(2,'0')}</span>}
+        {[5,7,14,29].includes(slide.n)&&<ExplorerIcon kind={stageIcons[i%5]} size={64}/>}
+        {slide.n===22?<><span className={styles.packageLabel}>{g[0]}</span><strong className={styles.price}>{g[1]}</strong><h3>{g[2]}</h3><p>{g[3]}</p></>:<><h3>{g[slide.n===11?1:0]}</h3>{g.slice(slide.n===11?2:1).map(t=><p key={t}>{t}</p>)}</>}
+      </>
+      return slide.n===14?<a className={styles.group} href={`#scene-${[15,16,17,18,20][i]}`} key={g[0]}>{content}</a>:<div className={styles.group} key={g[0]}>{content}</div>
+    })}
+  </div>
+}
+function SlideContent({slide:s}:{slide:Slide}) {
+  const photo=[1,3].includes(s.n)
+  const split=[4,15,16,17,19,23].includes(s.n)
+  const heading=s.n===1?<h1 id="title-1">{s.title}</h1>:<h2 id={`title-${s.n}`}>{s.title}</h2>
+  if(photo)return <div className={styles.photoLayout}><div className={styles.photoCopy}>{s.n===1&&<p className={styles.welcome}>{s.text?.[0]}</p>}{heading}{s.n===3&&<><Lines slide={s}/><Callout slide={s}/></>}</div><Portrait priority={s.n===1}/></div>
+  return <div className={styles.content}>
+    {heading}
+    {s.brands&&<div className={styles.brands}>{s.brands.map(b=><strong key={b}>{b}</strong>)}</div>}
+    <div className={split?styles.split:undefined}>
+      {s.text&&<Lines slide={s}/>}
+      {s.n===23?<aside className={styles.usage}><span className={styles.calloutLabel}>{s.callout?.[0]}</span>{s.groups?.map((g,i)=><div key={g[0]}><strong>{g[0]}</strong><div className={styles.track}><span style={{width:`${[0,33.33,100][i]}%`}}/></div></div>)}</aside>:split&&<Callout slide={s}/>}
+    </div>
+    {s.groups&&s.n!==23&&<Groups slide={s}/>}
+    {s.callout&&!split&&<Callout slide={s}/>}
+    {s.n===21&&<div className={styles.folders}>{['A','B','C'].map(letter=><a href="#scene-22" key={letter} aria-label={`See package ${letter}`}><ExplorerIcon kind="folder" size={82}/><strong>{letter}</strong></a>)}</div>}
+    {s.n===6&&<div className={styles.sideIcon} aria-hidden="true"><ExplorerIcon kind="terminal" size={132}/><span>↗</span></div>}
+    {s.n===27&&<svg className={styles.loop} aria-hidden="true" viewBox="0 0 180 180"><path d="M150 65a65 65 0 1 0 0 50M127 58l27 9 8-27" fill="none" stroke="currentColor" strokeWidth="5"/></svg>}
+    {s.n===32&&<a className={styles.emailAction} href={mail('Hi team,\n\nPackage: \nNumber of videos: \nBrand and campaign goal: \n\nThank you!')}><ExplorerIcon kind="penpals" size={58}/><span>team@michellescomputer.com ↗</span></a>}
+    {s.n===34&&<a className={styles.primary} href={mail('Hi team,\n\nPackage: \nNumber of videos: \nBrand and campaign goal: \n\nThank you!')}>{s.action}</a>}
+  </div>
 }
 const mail = (body:string) => `mailto:team@michellescomputer.com?subject=${encodeURIComponent("Working with Michelle")}&body=${encodeURIComponent(body)}`
 
 export default function Intro() {
-  const [mode,setMode] = useState<"read"|"record">("read")
+  return <ComputerSoundProvider><IntroPage /></ComputerSoundProvider>
+}
+
+function IntroPage() {
   const [active,setActive] = useState(1)
-  const [copied,setCopied] = useState(false)
-  const [fullscreen,setFullscreen] = useState(false)
   const [ready,setReady] = useState(false)
   const root = useRef<HTMLDivElement>(null)
   const scroller = useRef<HTMLElement>(null)
@@ -69,18 +105,15 @@ export default function Intro() {
   },[])
   useEffect(()=>{
     function keys(event:KeyboardEvent){
-      if(mode!=="record" || event.altKey || event.metaKey || event.ctrlKey || (event.target instanceof Element && event.target.closest('input,textarea,select,button,a,summary')))return
+      if(event.altKey || event.metaKey || event.ctrlKey || (event.target instanceof Element && event.target.closest('input,textarea,select,button,a,summary')))return
       if(['ArrowRight','PageDown','ArrowLeft','PageUp'].includes(event.key)){
         event.preventDefault();go(Math.max(1,Math.min(34,activeRef.current+(['ArrowRight','PageDown'].includes(event.key)?1:-1))))
       }
     }
     document.addEventListener('keydown',keys);return()=>document.removeEventListener('keydown',keys)
-  },[mode])
-  async function full(){try{if(document.fullscreenElement)await document.exitFullscreen();else await root.current?.requestFullscreen()}catch{setFullscreen(false)}}
-  useEffect(()=>{const change=()=>setFullscreen(Boolean(document.fullscreenElement));document.addEventListener('fullscreenchange',change);return()=>document.removeEventListener('fullscreenchange',change)},[])
-  async function copy(){try{await navigator.clipboard.writeText('team@michellescomputer.com');setCopied(true)}catch{setCopied(false)}}
-  const currentChapter=slides[active-1].chapter
-  return <div ref={root} className={styles.site} data-view={mode} data-intro-ready={ready} onClick={event=>{
+  },[])
+  const currentChapter=chapterFor(active).id
+  return <div ref={root} className={styles.site} data-intro-desktop="true" data-intro-ready={ready} onClick={event=>{
       const link=(event.target as Element).closest<HTMLAnchorElement>('a[href^="#scene-"]')
       if(!link)return
       event.preventDefault();const n=Number(link.hash.replace('#scene-',''));go(n)
@@ -88,14 +121,7 @@ export default function Intro() {
       if(link.className===styles.skip)scroller.current?.focus({preventScroll:true})
     }}>
     <a href="#scene-1" className={styles.skip}>Skip to introduction</a>
-    <header className={styles.header}>
-      <a className={styles.brand} href="/"><img src="/homepage/michelle-profile-v3.jpg" width="36" height="36" alt=""/><span>Michelle’s Computer</span></a>
-      <div className={styles.modes} role="group" aria-label="Page view">
-        <button disabled={!ready} aria-pressed={mode==='read'} onClick={()=>{setMode('read');requestAnimationFrame(()=>go(active))}}>Read</button>
-        <button disabled={!ready} aria-pressed={mode==='record'} onClick={()=>{setMode('record');requestAnimationFrame(()=>go(active))}}>Present</button>
-      </div>
-      <button className={styles.full} onClick={full}>{fullscreen?'Exit fullscreen':'Fullscreen'}</button>
-    </header>
+    <div className={styles.headerHost}><HomeHeader /></div>
     <aside className={styles.shortcuts} aria-label="Jump to chapter">
       {chapters.map(ch=><a key={ch.id} href={`#scene-${ch.start}`} aria-current={ch.id===currentChapter?'location':undefined}><ExplorerIcon kind={ch.icon} size={54}/><span>{ch.label}</span></a>)}
     </aside>
@@ -103,38 +129,11 @@ export default function Intro() {
       <div className={styles.window}>
         <div className={styles.titlebar}><ExplorerIcon kind="paper" size={22}/><span>working-with-michelle.exe</span><span className={styles.sceneCount}>{String(active).padStart(2,'0')} / 34</span><span className={styles.chrome} aria-hidden="true">▁ □</span></div>
     <main ref={scroller} className={styles.scenes} tabIndex={0} aria-label="Partnership introduction">
-      {slides.map(s=>{
-        const callout=callouts[s.number], photo=callout?undefined:photos[s.kind], chapter=chapters.find(c=>c.id===s.chapter)!
-        return <section className={styles.scene} id={`scene-${s.number}`} key={s.number} data-intro-scene={s.number} data-kind={s.kind} aria-labelledby={`title-${s.number}`}>
-            <div className={styles.body}>
-              <div className={styles.kicker}>{chapter.label}</div>
-              <div className={`${styles.composition} ${photo || callout || s.kind==='hero' ? styles.split:''}`}>
-                <div className={styles.copy}>
-                  {s.number===1?<h1 id={`title-${s.number}`}>{s.title}</h1>:<h2 id={`title-${s.number}`}>{s.title}</h2>}
-                  {!callout && <p className={styles.subtitle}>{s.subtitle}</p>}
-                  {!!s.points.length && !['brands','process','packages','fit','hero'].includes(s.kind) && <ul className={['team','steps','agenda','timeline','recap','revisions','outcomes'].includes(s.kind)?styles.tiles:styles.points}>{s.points.map((p,i)=><li key={p}><span className={styles.pointNumber}>{String(i+1).padStart(2,'0')}</span><span>{p}</span></li>)}</ul>}
-                  {s.kind==='hero' && <a className={styles.primary} href="#scene-2">Here’s how we work <span aria-hidden="true">↓</span></a>}
-                </div>
-                {s.kind==='hero' && <img className={styles.desk} src="/homepage/computer-desk-v2.webp" alt="An illustrated computer surrounded by books, plants and creative tools" fetchPriority="high"/>}
-                {callout && <aside className={styles.callout}><span>{callout.label}</span><strong>{callout.text}</strong></aside>}
-                {photo && <figure className={styles.photo}><div className={styles.photoBar}>michelle.jpg</div><img src={photo.src} alt={photo.alt} loading="lazy"/></figure>}
-              </div>
-              {s.kind==='brands' && <div className={styles.brands}>{s.points.map(p=><span key={p}>{p}</span>)}</div>}
-              {s.kind==='process' && <ol className={styles.process}>{s.points.map((p,i)=><li key={p}><a href={`#scene-${[15,16,17,18,20][i]}`}><ExplorerIcon kind={(['paper','paint','terminal','folder','penpals'] as ExplorerIconKind[])[i]} size={62}/><span>0{i+1}</span><strong>{p}</strong></a></li>)}</ol>}
-              {s.kind==='packages' && <div className={styles.packages}>{packages.map(p=><article key={p.letter}><div className={styles.packageBar}>Package {p.letter}</div><div className={styles.packageBody}><strong className={styles.price}>{p.price}</strong><h3>{p.name}</h3><ul>{p.lines.map(l=><li key={l}>{l}</li>)}</ul><a href={mail(`Hi team,\n\nI’m interested in package ${p.letter}.\nNumber of videos: \nBrand and product: \nCampaign goal: \nTimeline: \n\nThank you!`)}>Ask about {p.letter} <span aria-hidden="true">↗</span></a></div></article>)}</div>}
-              {s.kind==='usage' && <div className={styles.usage}>{packages.slice().reverse().map(p=><div key={p.letter}><strong>Package {p.letter}</strong><span>{p.letter==='A'?'Organic only':p.letter==='B'?'30 days paid usage':'90 days paid usage'}</span></div>)}</div>}
-              {s.kind==='fit' && <div className={styles.brands}>{s.points.map((p,i)=><span key={p}><ExplorerIcon kind={(['terminal','folder','paper','magazine'] as ExplorerIconKind[])[i]} size={54}/>{p}</span>)}</div>}
-              {s.kind==='reel' && <a className={styles.evidence} href="/partnerships#work">See the actual videos <span aria-hidden="true">↗</span></a>}
-              {s.kind==='evidence' && <a className={styles.evidence} href="/begin/openai/2026">Explore the OpenAI campaign recap <span aria-hidden="true">↗</span></a>}
-              {['contact','thanks'].includes(s.kind) && <div className={styles.contact}><ExplorerIcon kind="penpals" size={84}/><div><a className={styles.primary} href={mail('Hi team,\n\nPackage: \nNumber of videos: \nBrand and campaign goal: \nPreferred timing for a 15-minute call: \n\nThank you!')}>Email the team <span aria-hidden="true">↗</span></a><p><a href="mailto:team@michellescomputer.com">team@michellescomputer.com</a><button onClick={copy}>{copied?'Copied':'Copy'}</button></p><span role="status" className={styles.srOnly}>{copied?'Email address copied':''}</span></div></div>}
-              <div className={styles.reading}>{s.reading.map((p,i)=><p key={i}>{p}</p>)}</div>
-            </div>
-        </section>
-      })}
+      {slides.map(s=><section className={styles.scene} id={`scene-${s.n}`} key={s.n} data-intro-scene={s.n} aria-labelledby={`title-${s.n}`}><SlideContent slide={s}/></section>)}
     </main>
       <div className={styles.windowFooter}><span>{chapters.find(ch=>ch.id===currentChapter)?.label} · Michelle Lawson</span><a href={`#scene-${active<34?active+1:1}`}>{active<34?'Continue ↓':'Back to the beginning ↑'}</a></div>
       </div>
     </div>
-    <footer className={styles.taskbar}><a href="/"><ExplorerIcon kind="terminal" size={24}/><span>My computer</span></a><div className={styles.progress}><span style={{width:`${active/34*100}%`}}/></div><span className={styles.current}>{active} / 34</span><button aria-label="Previous section" disabled={active===1} onClick={()=>go(active-1)}>←</button><button aria-label="Next section" disabled={active===34} onClick={()=>go(active+1)}>→</button></footer>
+    <footer className={styles.taskbar}><label className={styles.mobileChapters}><span className={styles.srOnly}>Jump to chapter</span><select value={currentChapter} onChange={e=>go(chapters.find(ch=>ch.id===e.target.value)!.start)}>{chapters.map(ch=><option key={ch.id} value={ch.id}>{ch.label}</option>)}</select></label><a href="/"><ExplorerIcon kind="terminal" size={24}/><span>My computer</span></a><div className={styles.progress}><span style={{width:`${active/34*100}%`}}/></div><span className={styles.current}>{active} / 34</span><button aria-label="Previous section" disabled={active===1} onClick={()=>go(active-1)}>←</button><button aria-label="Next section" disabled={active===34} onClick={()=>go(active+1)}>→</button></footer>
   </div>
 }

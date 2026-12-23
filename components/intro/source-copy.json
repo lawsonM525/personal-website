@@ -1,0 +1,468 @@
+[
+  {
+    "n": 1,
+    "title": "Here’s how we’d work together.",
+    "text": [
+      "Welcome to Michelle’s Computer."
+    ],
+    "action": "Press play →"
+  },
+  {
+    "n": 2,
+    "title": "In this video, you’ll see...",
+    "text": [
+      "How brands use my channel to reach young builders.",
+      "What a campaign looks like, first email to final results.",
+      "Which of my three packages fits you."
+    ]
+  },
+  {
+    "n": 3,
+    "title": "Hey, I’m Michelle.",
+    "text": [
+      "I studied computer science.",
+      "I started teaching what I learned on TikTok.",
+      "It grew into a full creator business."
+    ],
+    "callout": [
+      "HOW IT STARTED",
+      "CS student → TikTok → Creator business"
+    ]
+  },
+  {
+    "n": 4,
+    "title": "I build with the tools I talk about.",
+    "text": [
+      "By day, I’m an AI engineer.",
+      "I code and build with these tools.",
+      "I use the product before I make the video."
+    ],
+    "callout": [
+      "THE EDGE",
+      "Tech and human, at the same time."
+    ]
+  },
+  {
+    "n": 5,
+    "title": "What I make for brands.",
+    "groups": [
+      [
+        "Instagram Reels.",
+        "The hero video."
+      ],
+      [
+        "Cross-posts.",
+        "TikTok, LinkedIn, and Stories."
+      ],
+      [
+        "Script first.",
+        "You approve it before I film."
+      ],
+      [
+        "Video approval.",
+        "You see it before it goes live."
+      ]
+    ]
+  },
+  {
+    "n": 6,
+    "title": "Made to work as an ad.",
+    "text": [
+      "Brands put ad spend behind my posts.",
+      "Many of my best ones are the boosted ones.",
+      "Every piece is made to work as an ad."
+    ]
+  },
+  {
+    "n": 7,
+    "title": "A team behind the camera.",
+    "groups": [
+      [
+        "Editor.",
+        "A real edit on every video."
+      ],
+      [
+        "Brand manager.",
+        "One person to reach for every campaign."
+      ],
+      [
+        "Me.",
+        "I write, film, and approve."
+      ]
+    ]
+  },
+  {
+    "n": 8,
+    "title": "Brands who’ve trusted me.",
+    "brands": [
+      "OpenAI",
+      "Claude",
+      "NVIDIA",
+      "LinkedIn",
+      "Santander"
+    ],
+    "text": [
+      "AI, enterprise software, and finance.",
+      "Every deal this year started with the brand reaching out."
+    ]
+  },
+  {
+    "n": 9,
+    "title": "You don’t need another pretty post.",
+    "text": [
+      "Content that gets watched and shared, not just shipped.",
+      "Messaging that’s accurate and makes sense to Gen Z.",
+      "Campaigns you can defend with real metrics."
+    ]
+  },
+  {
+    "n": 10,
+    "title": "Most creator campaigns fall down.",
+    "text": [
+      "The creator doesn’t understand the product, the audience, or both.",
+      "So the content quietly underperforms, and the report can’t say why."
+    ]
+  },
+  {
+    "n": 11,
+    "title": "The old way.",
+    "groups": [
+      [
+        "01",
+        "Random inbound or outreach."
+      ],
+      [
+        "02",
+        "A media kit, a rate, and endless email."
+      ],
+      [
+        "03",
+        "A rushed brief. A rushed script. Several revisions."
+      ],
+      [
+        "04",
+        "The post goes live. Then silence."
+      ]
+    ],
+    "callout": [
+      "NO DATA"
+    ]
+  },
+  {
+    "n": 12,
+    "title": "That leads to three headaches.",
+    "groups": [
+      [
+        "Hand-holding.",
+        "You burn internal time on every line of copy."
+      ],
+      [
+        "Spike and vanish.",
+        "One-off posts, with no continuity."
+      ],
+      [
+        "No clean answer.",
+        "“What did we get from this creator?”"
+      ]
+    ]
+  },
+  {
+    "n": 13,
+    "title": "“We should be getting more from this budget.”",
+    "text": [
+      "You’re not alone."
+    ]
+  },
+  {
+    "n": 14,
+    "title": "The new way.",
+    "groups": [
+      [
+        "Discovery",
+        "A 15-minute fit call."
+      ],
+      [
+        "Strategy",
+        "Angle, hook, script."
+      ],
+      [
+        "Production",
+        "Shoot, edit, post."
+      ],
+      [
+        "Recap",
+        "Real metrics, live."
+      ],
+      [
+        "Partnership",
+        "Stay in front of them."
+      ]
+    ]
+  },
+  {
+    "n": 15,
+    "title": "Discovery.",
+    "text": [
+      "A 15-minute fit call.",
+      "We clarify your objective.",
+      "Awareness, trust, sign-ups, or usage."
+    ],
+    "callout": [
+      "CALL // 15 MIN",
+      "15",
+      "minutes to get clear on your goal."
+    ]
+  },
+  {
+    "n": 16,
+    "title": "Strategy and scripting.",
+    "text": [
+      "We map the angle and hook.",
+      "It feels native to my audience.",
+      "It’s accurate to your product.",
+      "You approve the script first."
+    ],
+    "callout": [
+      "DELIVERABLE",
+      "A script you approve."
+    ]
+  },
+  {
+    "n": 17,
+    "title": "Production and posting.",
+    "text": [
+      "We shoot and edit.",
+      "You approve the video.",
+      "It posts on the agreed platforms.",
+      "On time."
+    ],
+    "callout": [
+      "DELIVERABLE",
+      "Live, on schedule."
+    ]
+  },
+  {
+    "n": 18,
+    "title": "The recap call.",
+    "text": [
+      "A short call. I walk you through performance."
+    ],
+    "groups": [
+      [
+        "Views and completion."
+      ],
+      [
+        "Engagement, saves, shares."
+      ],
+      [
+        "Clicks and code usage."
+      ],
+      [
+        "Audience feedback."
+      ]
+    ]
+  },
+  {
+    "n": 19,
+    "title": "You see the thinking.",
+    "text": [
+      "The scripts we used.",
+      "The comment patterns.",
+      "The completion rates.",
+      "What we changed between posts."
+    ],
+    "callout": [
+      "NOT GUESSING",
+      "Real examples, on the call."
+    ]
+  },
+  {
+    "n": 20,
+    "title": "Roll into a partnership.",
+    "text": [
+      "If it’s a fit, we go multi-month.",
+      "Your first campaign is credited toward it.",
+      "A better rate for locking in.",
+      "You stay in front of this audience."
+    ],
+    "callout": [
+      "ONE-OFF VS PARTNER",
+      "Popping in once → Showing up all quarter"
+    ]
+  },
+  {
+    "n": 21,
+    "title": "Three ways to plug in.",
+    "text": [
+      "I’ll recommend one based on your goal, timeline, and budget."
+    ]
+  },
+  {
+    "n": 22,
+    "title": "Pick your package.",
+    "groups": [
+      [
+        "PACKAGE C",
+        "$43,200",
+        "The campaign bundle.",
+        "2 Reels. Cross-posts to TikTok, LinkedIn, and Stories. 90 days of usage."
+      ],
+      [
+        "PACKAGE B",
+        "$21,600",
+        "The multi-platform launch.",
+        "1 Reel. A TikTok and LinkedIn post. 30 days of usage."
+      ],
+      [
+        "PACKAGE A",
+        "$8,000",
+        "The hero Reel.",
+        "1 Reel. No usage rights."
+      ]
+    ]
+  },
+  {
+    "n": 23,
+    "title": "What paid usage means.",
+    "text": [
+      "Organic posting is in every package.",
+      "Paid usage means running it as an ad.",
+      "It’s licensed for a window."
+    ],
+    "callout": [
+      "USAGE WINDOW"
+    ],
+    "groups": [
+      [
+        "Package A"
+      ],
+      [
+        "Package B // 30 days"
+      ],
+      [
+        "Package C // 90 days"
+      ]
+    ]
+  },
+  {
+    "n": 24,
+    "title": "How we fit your budget.",
+    "text": [
+      "Same deliverables, same rate.",
+      "Smaller budget? We adjust the scope.",
+      "Bigger budget? We add deliverables.",
+      "Pricing stays fair across partners."
+    ]
+  },
+  {
+    "n": 25,
+    "title": "From brief to live.",
+    "groups": [
+      [
+        "Signed brief."
+      ],
+      [
+        "Script approved."
+      ],
+      [
+        "Video approved. Live."
+      ]
+    ],
+    "text": [
+      "Standard: 2 to 3 weeks. Faster with a rush fee and a clear brief."
+    ]
+  },
+  {
+    "n": 26,
+    "title": "What’s included.",
+    "groups": [
+      [
+        "Script round.",
+        "One round of feedback before filming."
+      ],
+      [
+        "Light edit pass.",
+        "Minor tweaks after the first cut."
+      ],
+      [
+        "Misread brief?",
+        "The extra work is on me."
+      ]
+    ]
+  },
+  {
+    "n": 27,
+    "title": "We adjust, not shrug.",
+    "text": [
+      "Post one is also about learning.",
+      "You get a concrete adjustment plan.",
+      "We can run a multi-post test.",
+      "We optimize for long-term performance."
+    ]
+  },
+  {
+    "n": 28,
+    "title": "Start with a test.",
+    "text": [
+      "Begin with a one-off or small bundle.",
+      "We set fit and baseline metrics.",
+      "Then a multi-month package, at a better rate."
+    ]
+  },
+  {
+    "n": 29,
+    "title": "Who I’m best for.",
+    "groups": [
+      [
+        "Tech and AI."
+      ],
+      [
+        "Productivity."
+      ],
+      [
+        "Education."
+      ],
+      [
+        "Finance."
+      ]
+    ],
+    "text": [
+      "Complex but useful? That’s ideal."
+    ]
+  },
+  {
+    "n": 30,
+    "title": "90 days from now.",
+    "text": [
+      "Your brand shows up in front of builders who care.",
+      "A clean record of what we posted and learned.",
+      "“Here’s exactly what this partnership did for us.”"
+    ]
+  },
+  {
+    "n": 31,
+    "title": "The easiest creator partnership on your roster."
+  },
+  {
+    "n": 32,
+    "title": "Next step is simple.",
+    "text": [
+      "Reply with A, B, or C, and your number of videos.",
+      "Or book a 15-minute call.",
+      "For example: “B, 3 videos.”"
+    ]
+  },
+  {
+    "n": 33,
+    "title": "B, 3 videos",
+    "text": [
+      "I’ll know you watched this.",
+      "I’ll come with a draft plan and a ballpark quote."
+    ]
+  },
+  {
+    "n": 34,
+    "title": "Thanks for watching.",
+    "action": "Reply A, B, or C →"
+  }
+]
