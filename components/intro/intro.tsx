@@ -22,6 +22,21 @@ const chapters: {id:string; label:string; start:number; icon:ExplorerIconKind}[]
 ]
 const stageIcons:ExplorerIconKind[]=["paper","paint","terminal","folder","penpals"]
 const chapterFor=(n:number)=>[...chapters].reverse().find(ch=>n>=ch.start)!
+function WelcomeLine({text}:{text:string}) {
+  const [length,setLength]=useState(0)
+  useEffect(()=>{
+    const motion=window.matchMedia("(prefers-reduced-motion: reduce)")
+    let timer:ReturnType<typeof setInterval>|undefined
+    let delay:ReturnType<typeof setTimeout>|undefined
+    const stop=()=>{clearTimeout(delay);clearInterval(timer)}
+    const finish=()=>{if(motion.matches){stop();setLength(text.length)}}
+    if(motion.matches)setLength(text.length)
+    else delay=setTimeout(()=>{let count=0;timer=setInterval(()=>{count++;setLength(Math.min(count,text.length));if(count>=text.length)clearInterval(timer)},48)},300)
+    motion.addEventListener("change",finish)
+    return()=>{stop();motion.removeEventListener("change",finish)}
+  },[text])
+  return <p className={styles.welcome}><span className={styles.srOnly}>{text}</span><span className={styles.welcomeSpace} aria-hidden="true">{text}</span><span className={styles.welcomeTyped} aria-hidden="true">{text.slice(0,length)}{length<text.length&&<span className={styles.typingCaret}/>}</span></p>
+}
 function Portrait({priority=false}:{priority?:boolean}) {
   return <div className={styles.portrait}><img src="/begin/michelle-portrait.jpeg" alt="Michelle Lawson wearing white, photographed outdoors" loading={priority?"eager":"lazy"} fetchPriority={priority?"high":"auto"}/></div>
 }
@@ -53,7 +68,7 @@ function SlideContent({slide:s}:{slide:Slide}) {
   const photo=[1,3].includes(s.n)
   const split=[4,15,16,17,19,23].includes(s.n)
   const heading=s.n===1?<h1 id="title-1">{s.title}</h1>:<h2 id={`title-${s.n}`}>{s.title}</h2>
-  if(photo)return <div className={styles.photoLayout}><div className={styles.photoCopy}>{s.n===1&&<p className={styles.welcome}>{s.text?.[0]}</p>}{heading}{s.n===1&&<button type="button" className={styles.primary} aria-disabled="true" data-sound-ignore>{s.action}</button>}{s.n===3&&<><Lines slide={s}/><Callout slide={s}/></>}</div><Portrait priority={s.n===1}/></div>
+  if(photo)return <div className={styles.photoLayout}><div className={styles.photoCopy}>{s.n===1&&<WelcomeLine text={s.text?.[0] || ""}/>}{heading}{s.n===1&&<button type="button" className={styles.primary} aria-disabled="true" data-sound-ignore>{s.action}</button>}{s.n===3&&<><Lines slide={s}/><Callout slide={s}/></>}</div><Portrait priority={s.n===1}/></div>
   return <div className={styles.content}>
     {heading}
     {s.brands&&<div className={styles.brands}>{s.brands.map(b=><strong key={b}>{b}</strong>)}</div>}

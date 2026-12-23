@@ -24,6 +24,9 @@ page only at its background edges. The top blend ends above the hair.
 One stationary desktop and one content window. The 34 sections scroll inside it.
 Desktop chapter shortcuts, mobile chapter select, Continue, previous/next and
 Page Up/Down or left/right keys move within the document. Native scrolling works.
+The welcome line is slightly enlarged and types once on arrival. Its full text
+reserves space to prevent layout shifts; screen readers receive one complete line,
+and reduced-motion visitors receive the complete text immediately.
 The page uses the exact shared `HomeHeader` component, with the existing navigation,
 search dialog, mobile menu, email, restart and sound icons. Read, Present and the
 separate top Fullscreen controls were removed following Michelle’s review.

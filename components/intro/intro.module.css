@@ -38,3 +38,11 @@
 .photoCopy .primary{font-size:clamp(22px,2.7cqw,38px);font-weight:700;line-height:1.35;color:var(--ink);cursor:default}
 .photoCopy .primary[aria-disabled=true]:hover{background:#ffe05b}
 @media(max-width:760px){.photoCopy .primary{font-size:24px}}
+
+.welcome{display:grid;font-size:clamp(21px,2.65cqw,37px)}
+.welcomeSpace,.welcomeTyped{grid-area:1/1}
+.welcomeSpace{visibility:hidden}
+.typingCaret{display:inline-block;width:2px;height:.85em;margin-left:3px;vertical-align:-.04em;background:var(--blue);animation:introCaret .65s step-end infinite}
+@keyframes introCaret{50%{opacity:0}}
+@media(max-width:760px){.welcome{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.typingCaret{display:none}}
