@@ -102,9 +102,14 @@ function EarlyCodedexVideo() {
       <video ref={video} controls={started} playsInline preload="none" poster="/intro/codedex-2023-poster.jpg" aria-label="Michelle’s early Codédex TikTok video" onPlay={()=>{setStarted(true);setFailed(false)}} onError={()=>setFailed(true)}>
         <source src="/intro/codedex-2023.mp4" type="video/mp4"/>
       </video>
+      {!started&&<dl className={styles.videoStats} aria-label="Organic TikTok performance">
+        <div><dt>Organic views</dt><dd>1.2M</dd></div>
+        <div><dt>Saves</dt><dd>100K</dd></div>
+        <div><dt>New followers</dt><dd>7.4K</dd></div>
+      </dl>}
       {!started&&!failed&&<button type="button" className={styles.videoPlay} data-sound-ignore onClick={play} aria-label="Play the early Codédex video"><img src="/begin/generated/chalk-play-button.png" alt="" width="64" height="64" aria-hidden="true"/></button>}
     </div>
-    <figcaption><strong>Learn to code the fun way</strong><span>Codédex · July 17, 2023</span><a href="https://www.tiktok.com/t/ZPF9v6WJB/" target="_blank" rel="noreferrer">View original TikTok ↗</a></figcaption>
+    <figcaption><strong>Learn to code the fun way</strong><span>Codédex · July 17, 2023</span><span className={styles.proofSource}>Analytics updated December 21, 2026</span><a href="https://www.tiktok.com/t/ZPF9v6WJB/" target="_blank" rel="noreferrer">View original TikTok ↗</a></figcaption>
     {failed&&<p role="status" className={styles.videoError}>The preview couldn’t play. You can watch the original on TikTok.</p>}
   </figure>
 }
@@ -114,14 +119,6 @@ function EarlyProof({slide}:{slide:Slide}) {
       <h2 id="title-3">{slide.title}</h2>
       <Lines slide={slide}/>
       <Callout slide={slide}/>
-      <div className={styles.proofResults}>
-        <dl className={styles.proofMetrics}>
-          <div><dt>Organic TikTok views</dt><dd>1.2M</dd></div>
-          <div><dt>Saves</dt><dd>100K</dd></div>
-          <div><dt>New followers</dt><dd>7.4K</dd></div>
-        </dl>
-        <p className={styles.proofSource}>This post’s TikTok analytics · updated December 21, 2026</p>
-      </div>
     </div>
     <EarlyCodedexVideo/>
   </div>

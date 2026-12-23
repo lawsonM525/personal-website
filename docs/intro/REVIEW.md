@@ -85,3 +85,8 @@ starts. The boxed Watch the video label has been removed.
 
 The three biography lines retain OT’s vertical milestone treatment: a thin navy
 rule, two orange dots and a cobalt final dot, with the final line emphasized.
+
+Hierarchy correction: performance numbers belong to the video. They appear in a
+compact bottom gradient overlay on its poster, and disappear during playback.
+The biography has no metrics row; it remains the main story. The analytics date
+stays with the video caption.
