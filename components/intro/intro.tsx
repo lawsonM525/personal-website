@@ -53,7 +53,7 @@ function SlideContent({slide:s}:{slide:Slide}) {
   const photo=[1,3].includes(s.n)
   const split=[4,15,16,17,19,23].includes(s.n)
   const heading=s.n===1?<h1 id="title-1">{s.title}</h1>:<h2 id={`title-${s.n}`}>{s.title}</h2>
-  if(photo)return <div className={styles.photoLayout}><div className={styles.photoCopy}>{s.n===1&&<p className={styles.welcome}>{s.text?.[0]}</p>}{heading}{s.n===3&&<><Lines slide={s}/><Callout slide={s}/></>}</div><Portrait priority={s.n===1}/></div>
+  if(photo)return <div className={styles.photoLayout}><div className={styles.photoCopy}>{s.n===1&&<p className={styles.welcome}>{s.text?.[0]}</p>}{heading}{s.n===1&&<button type="button" className={styles.primary} aria-disabled="true" data-sound-ignore>{s.action}</button>}{s.n===3&&<><Lines slide={s}/><Callout slide={s}/></>}</div><Portrait priority={s.n===1}/></div>
   return <div className={styles.content}>
     {heading}
     {s.brands&&<div className={styles.brands}>{s.brands.map(b=><strong key={b}>{b}</strong>)}</div>}

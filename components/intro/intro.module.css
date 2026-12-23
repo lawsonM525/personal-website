@@ -34,3 +34,7 @@
  .portrait{margin:0;overflow:hidden}
  .portrait:after{display:block;background:linear-gradient(180deg,var(--ivory) 0%,transparent 5%,transparent 84%,var(--ivory) 100%),linear-gradient(90deg,var(--ivory) 0%,transparent 7%,transparent 94%,var(--ivory) 100%)}
 }
+
+.photoCopy .primary{font-size:clamp(22px,2.7cqw,38px);font-weight:700;line-height:1.35;color:var(--ink);cursor:default}
+.photoCopy .primary[aria-disabled=true]:hover{background:#ffe05b}
+@media(max-width:760px){.photoCopy .primary{font-size:24px}}

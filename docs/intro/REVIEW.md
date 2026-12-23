@@ -10,8 +10,9 @@ source copy. Original speaker notes and the earlier adaptation remain archived i
 Michelle approved 34 clean-type image studies for web recreation. They are reference
 compositions, not flattened page content. The page uses editable HTML, clean Inter
 headings, open comparisons and timelines, the actual Windows93 icons and denim
-wallpaper. All visible source copy is retained except the hero’s Press play action,
-which Michelle explicitly deferred until she records the VSL. No placeholder player.
+wallpaper. All visible source copy is retained. The yellow Press play button remains visible
+in the hero, as Michelle clarified. It is unlinked and marked aria-disabled until
+the VSL is recorded; it does not navigate, play a click sound or open a placeholder.
 
 Verified portrait: `/begin/michelle-portrait.jpeg`, the same original used in the
 OpenAI and LinkedIn Learning pitch pages. No generated likeness. Desktop aligns the
@@ -44,8 +45,7 @@ independently verified claims. The eventual VSL recording remains pending.
 
 ## Verification
 
-All 34 sections match their source text; no omitted text apart from the deferred
-Press play. Actual portrait URL checked. Stationary titlebar, inner-only scrolling,
+All 34 sections match their source text, including the visible Press play button. Actual portrait URL checked. Stationary titlebar, inner-only scrolling,
 chapter/process links, keyboard jumps, deep links and the contact destination tested.
 Responsive checks at 320, 390, 768, 1280 and 1440px find no horizontal overflow or
 clipped text. Desktop and mobile screenshots reviewed against the visual studies.
