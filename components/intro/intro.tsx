@@ -109,8 +109,8 @@ function EarlyCodedexVideo() {
       </dl>}
       {!started&&!failed&&<button type="button" className={styles.videoPlay} data-sound-ignore onClick={play} aria-label="Play the early Codédex video"><img src="/begin/generated/chalk-play-button.png" alt="" width="64" height="64" aria-hidden="true"/></button>}
     </div>
-    <figcaption><strong>Learn to code the fun way</strong><span>Codédex · July 17, 2023</span><span className={styles.proofSource}>Analytics updated December 21, 2026</span><a href="https://www.tiktok.com/t/ZPF9v6WJB/" target="_blank" rel="noreferrer">View original TikTok ↗</a></figcaption>
-    {failed&&<p role="status" className={styles.videoError}>The preview couldn’t play. You can watch the original on TikTok.</p>}
+    <figcaption>Codédex · July 17, 2023</figcaption>
+    {failed&&<p role="status" className={styles.videoError}>The preview couldn’t play. Please reload and try again.</p>}
   </figure>
 }
 function EarlyProof({slide}:{slide:Slide}) {
@@ -118,7 +118,6 @@ function EarlyProof({slide}:{slide:Slide}) {
     <div className={styles.proofStory}>
       <h2 id="title-3">{slide.title}</h2>
       <Lines slide={slide}/>
-      <Callout slide={slide}/>
     </div>
     <EarlyCodedexVideo/>
   </div>

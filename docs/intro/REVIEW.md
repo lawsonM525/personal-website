@@ -90,3 +90,9 @@ Hierarchy correction: performance numbers belong to the video. They appear in a
 compact bottom gradient overlay on its poster, and disappear during playback.
 The biography has no metrics row; it remains the main story. The analytics date
 stays with the video caption.
+
+Caption and repetition cleanup: Michelle requested a single-line video caption,
+`Codédex · July 17, 2023`, with no visible analytics-update date or original-TikTok
+link. The original URL, date and metrics evidence remain in codedex-evidence.json.
+The repeated HOW IT STARTED / CS student → TikTok → Creator business callout is
+removed from section 3; the three-point vertical timeline conveys that journey.
