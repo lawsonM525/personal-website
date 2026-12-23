@@ -65,3 +65,23 @@ clipped text. Desktop and mobile screenshots reviewed against the visual studies
 Local test browser logs live outside the source worktree to avoid a Tailwind watch
 loop. Existing Sanity live-preview CORS warning for localhost:4183 is unrelated to
 this static page; no credentials or service settings were changed.
+
+## Origin story social proof
+
+Section 3 replaces the repeated portrait with Michelle’s supplied July 17, 2023
+Codédex video and three source-backed figures: 1.2M organic TikTok views, 100K saves,
+and 7.4K new followers. Metrics are labeled as the December 21, 2026 snapshot.
+All figures and other available metrics are recorded in `codedex-evidence.json`.
+Organic distribution is Michelle’s explicit confirmation, not an inferred ad claim.
+The original biography and journey text remain. The supplied video is transcoded
+for browser interoperability, with a real frame as poster, native controls and
+click-to-play. It preloads no video data, does not autoplay, and pauses when scrolled
+out of view or the tab is hidden. Original TikTok link is preserved as a fallback.
+
+The video overlay follows the OpenAI/Cursor pitch-deck treatment: existing
+`/begin/generated/chalk-play-button.png`, a transparent full-poster click target,
+icon revealed on hover/focus (visible on touch), and native controls after playback
+starts. The boxed Watch the video label has been removed.
+
+The three biography lines retain OT’s vertical milestone treatment: a thin navy
+rule, two orange dots and a cobalt final dot, with the final line emphasized.

@@ -1,0 +1,25 @@
+{
+  "post_url": "https://www.tiktok.com/t/ZPF9v6WJB/",
+  "published_at_display": "July 17, 2023, 7:00 PM (timezone not shown)",
+  "video_duration_seconds": 22.5,
+  "source_video": "/Users/michelle/Downloads/v12044gd0000ciqv47jc77uf03a9l4j0.MP4",
+  "source_analytics": "/Users/michelle/Downloads/Screenshot 2026-12-22 at 18.05.56.png",
+  "metrics_updated": "2026-12-21",
+  "displayed_metrics": {
+    "organic_tiktok_views": "1.2M",
+    "saves": "100K",
+    "new_followers": "7.4K"
+  },
+  "other_screenshot_metrics": {
+    "likes": "143K",
+    "comments": 536,
+    "shares": 9631,
+    "total_play_time": "3200h:38m",
+    "average_watch_time": "9.4s",
+    "watched_full_video": "14.54%",
+    "average_retention": "42%"
+  },
+  "distribution_source": "Michelle explicitly confirmed in chat that all views were organic on TikTok.",
+  "verification": "Supplied 22.5-second video matches the person, outfit, room and duration in the supplied analytics screenshot. Frames visually inspected. Audio track retained; soundtrack not evaluated.",
+  "web_asset": "public/intro/codedex-2023.mp4: supplied HEVC transcoded to H.264/AAC with faststart, original duration and aspect ratio retained; public/intro/codedex-2023-poster.jpg: frame at 1.0 seconds."
+}

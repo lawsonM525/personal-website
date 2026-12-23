@@ -83,8 +83,52 @@ function Groups({slide}:{slide:Slide}) {
     })}
   </div>
 }
+function EarlyCodedexVideo() {
+  const video=useRef<HTMLVideoElement>(null)
+  const [started,setStarted]=useState(false)
+  const [failed,setFailed]=useState(false)
+  useEffect(()=>{
+    const el=video.current
+    if(!el)return
+    const observer=new IntersectionObserver(([entry])=>{if(!entry.isIntersecting)el.pause()},{root:el.closest("main"),threshold:0})
+    observer.observe(el)
+    const visibility=()=>{if(document.hidden)el.pause()}
+    document.addEventListener("visibilitychange",visibility)
+    return()=>{observer.disconnect();document.removeEventListener("visibilitychange",visibility);el.pause()}
+  },[])
+  async function play(){try{await video.current?.play()}catch{setFailed(true)}}
+  return <figure className={styles.proofVideo}>
+    <div className={styles.videoSurface}>
+      <video ref={video} controls={started} playsInline preload="none" poster="/intro/codedex-2023-poster.jpg" aria-label="Michelle’s early Codédex TikTok video" onPlay={()=>{setStarted(true);setFailed(false)}} onError={()=>setFailed(true)}>
+        <source src="/intro/codedex-2023.mp4" type="video/mp4"/>
+      </video>
+      {!started&&!failed&&<button type="button" className={styles.videoPlay} data-sound-ignore onClick={play} aria-label="Play the early Codédex video"><img src="/begin/generated/chalk-play-button.png" alt="" width="64" height="64" aria-hidden="true"/></button>}
+    </div>
+    <figcaption><strong>Learn to code the fun way</strong><span>Codédex · July 17, 2023</span><a href="https://www.tiktok.com/t/ZPF9v6WJB/" target="_blank" rel="noreferrer">View original TikTok ↗</a></figcaption>
+    {failed&&<p role="status" className={styles.videoError}>The preview couldn’t play. You can watch the original on TikTok.</p>}
+  </figure>
+}
+function EarlyProof({slide}:{slide:Slide}) {
+  return <div className={styles.proofLayout}>
+    <div className={styles.proofStory}>
+      <h2 id="title-3">{slide.title}</h2>
+      <Lines slide={slide}/>
+      <Callout slide={slide}/>
+      <div className={styles.proofResults}>
+        <dl className={styles.proofMetrics}>
+          <div><dt>Organic TikTok views</dt><dd>1.2M</dd></div>
+          <div><dt>Saves</dt><dd>100K</dd></div>
+          <div><dt>New followers</dt><dd>7.4K</dd></div>
+        </dl>
+        <p className={styles.proofSource}>This post’s TikTok analytics · updated December 21, 2026</p>
+      </div>
+    </div>
+    <EarlyCodedexVideo/>
+  </div>
+}
 function SlideContent({slide:s}:{slide:Slide}) {
-  const photo=[1,3].includes(s.n)
+  if(s.n===3)return <EarlyProof slide={s}/>
+  const photo=s.n===1
   const split=[4,15,16,17,19,23].includes(s.n)
   const heading=s.n===1?<h1 id="title-1">{s.title}</h1>:<h2 id={`title-${s.n}`}>{s.title}</h2>
   if(photo)return <div className={styles.photoLayout}><div className={styles.photoCopy}>{s.n===1&&<WelcomeLine text={s.text?.[0] || ""}/>}{heading}{s.n===1&&<button type="button" className={styles.primary} aria-disabled="true" data-sound-ignore><svg className={styles.playIcon} width="24" height="32" viewBox="0 0 12 16" aria-hidden="true" shapeRendering="crispEdges"><path d="M2 1H4V3H6V5H8V7H10V9H8V11H6V13H4V15H2Z" fill="currentColor"/></svg><span>Press play</span></button>}{s.n===3&&<><Lines slide={s}/><Callout slide={s}/></>}</div><Portrait priority={s.n===1}/></div>
