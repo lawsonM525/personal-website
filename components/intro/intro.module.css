@@ -46,3 +46,30 @@
 @keyframes introCaret{50%{opacity:0}}
 @media(max-width:760px){.welcome{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.typingCaret{display:none}}
+
+.photoCopy .primary{font:400 clamp(26px,2.6cqw,36px)/1.2 IntroSystem,Arial,sans-serif;letter-spacing:0;gap:16px;border:2px solid var(--ink);box-shadow:inset 2px 2px #fff3ab,inset -2px -2px #cba02c,4px 4px var(--ink)}
+.playIcon{flex-shrink:0;width:24px;height:32px}
+@media(max-width:760px){.photoCopy .primary{font-size:28px}.playIcon{width:21px;height:28px}}
+
+/* OT's 34 slim progress segments, moved below the desktop. */
+.site{grid-template-rows:auto minmax(0,1fr) calc(8px + env(safe-area-inset-bottom))}
+.bottomProgress{display:grid;grid-template-columns:repeat(34,minmax(0,1fr));gap:2px;padding-bottom:env(safe-area-inset-bottom);background:transparent;min-width:0}
+.bottomProgress>span{height:8px;background:#ffffff36}
+.bottomProgress>span[data-complete=true]{background:#f48059}
+.shortcuts{bottom:24px}
+.titlebar{padding:0 4px 0 9px;gap:8px;min-height:44px}
+.windowName{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sectionSelect{position:relative;margin-left:auto;white-space:nowrap;font:14px/1.2 IntroSystem,Arial,sans-serif;min-width:88px;height:44px;display:flex;align-items:center;justify-content:center}
+.sectionSelect select{position:absolute;inset:0;width:100%;opacity:0;color:#071632;background:#faf8ef}
+.sectionSelect:focus-within{outline:2px solid #ffe05b;outline-offset:-3px}
+.windowControls{display:flex;flex-shrink:0;gap:0}
+.windowControls button{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;padding:7px;background:transparent;color:#071632}
+.windowControls button>span{display:flex;align-items:center;justify-content:center;width:29px;height:26px;background:#faf8ef;border:1px solid #071632;box-shadow:inset 1px 1px white,inset -1px -1px #89909a}
+.windowControls button:hover>span{background:#ffe5b8}
+.windowControls svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;shape-rendering:crispEdges}
+.window[hidden]{display:none}
+.reopen{margin:auto;display:flex;align-items:center;gap:16px;padding:16px 24px;border:1px solid #102444;background:var(--ivory);box-shadow:inset 2px 2px #fff,4px 4px #071632;font:22px IntroSystem,Arial,sans-serif!important}
+.site[data-maximized=true] .desktop{padding:8px}
+.site[data-maximized=true] .window{max-width:none}
+.site[data-maximized=true] .shortcuts{display:none}
+@media(max-width:760px){.titlebar{gap:4px}.windowName{display:none}.sectionSelect{margin-right:auto;margin-left:0}.desktop{padding-bottom:16px}}

@@ -22,11 +22,20 @@ page only at its background edges. The top blend ends above the hair.
 ## Navigation and behavior
 
 One stationary desktop and one content window. The 34 sections scroll inside it.
-Desktop chapter shortcuts, mobile chapter select, Continue, previous/next and
-Page Up/Down or left/right keys move within the document. Native scrolling works.
+Desktop chapter shortcuts, the titlebar section selector, and Page Up/Down or
+left/right keys move within the document. Native scrolling works.
 The welcome line is slightly enlarged and types once on arrival. Its full text
 reserves space to prevent layout shifts; screen readers receive one complete line,
-and reduced-motion visitors receive the complete text immediately.
+and reduced-motion visitors receive the complete text immediately. Quiet existing
+bootType key sounds accompany visible non-space characters, respecting the site mute
+setting and browser autoplay policy. Audio is attempted once, never blocks the text
+and never queues missed ticks; a gesture during typing can unlock the remaining
+sounds. The yellow button uses the existing pixel font and a stepped play icon.
+The redundant gray name/Continue strip and blue taskbar are removed. The bottom
+now shows 34 slim orange progress segments matching OT’s original deck. The three
+window controls minimize (preserving position), maximize/restore and close (resetting
+to the start). A desktop Open introduction button reopens a hidden window; chapter
+shortcuts also reopen it at the selected chapter.
 The page uses the exact shared `HomeHeader` component, with the existing navigation,
 search dialog, mobile menu, email, restart and sound icons. Read, Present and the
 separate top Fullscreen controls were removed following Michelle’s review.

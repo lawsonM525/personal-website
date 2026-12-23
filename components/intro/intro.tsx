@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import { ExplorerIcon, type ExplorerIconKind } from "@/components/explore/explorer-icon"
 import { HomeHeader } from "@/components/homepage/home-desktop"
-import { ComputerSoundProvider } from "@/components/homepage/computer-sounds"
+import { ComputerSoundProvider, useComputerSound } from "@/components/homepage/computer-sounds"
 import sourceCopy from "./source-copy.json"
 
 type Slide = {n:number; title:string; text?:string[]; groups?:string[][]; brands?:string[]; callout?:string[]; action?:string}
@@ -24,18 +24,37 @@ const stageIcons:ExplorerIconKind[]=["paper","paint","terminal","folder","penpal
 const chapterFor=(n:number)=>[...chapters].reverse().find(ch=>n>=ch.start)!
 function WelcomeLine({text}:{text:string}) {
   const [length,setLength]=useState(0)
+  const sound=useComputerSound()
+  const feedback=useRef(sound)
+  feedback.current=sound
+  const line=useRef<HTMLParagraphElement>(null)
   useEffect(()=>{
     const motion=window.matchMedia("(prefers-reduced-motion: reduce)")
     let timer:ReturnType<typeof setInterval>|undefined
     let delay:ReturnType<typeof setTimeout>|undefined
-    const stop=()=>{clearTimeout(delay);clearInterval(timer)}
+    const stop=()=>{clearTimeout(delay);clearInterval(timer);feedback.current?.stopTyping()}
+    const unlock=()=>{if(!motion.matches)feedback.current?.unlock()}
+    const visible=()=>{const el=line.current, panel=el?.closest("main");if(!el||!panel)return false;const a=el.getBoundingClientRect(),b=panel.getBoundingClientRect();return a.bottom>b.top&&a.top<b.bottom}
+    const gesture=()=>{if(visible())unlock()}
+    document.addEventListener("pointerdown",gesture)
+    document.addEventListener("keydown",gesture)
     const finish=()=>{if(motion.matches){stop();setLength(text.length)}}
     if(motion.matches)setLength(text.length)
-    else delay=setTimeout(()=>{let count=0;timer=setInterval(()=>{count++;setLength(Math.min(count,text.length));if(count>=text.length)clearInterval(timer)},48)},300)
+    else delay=setTimeout(()=>{
+      // Attempt audio once; browser policy may keep it suspended until a gesture.
+      // The text never waits on audio, and ticks are never queued for later.
+      if(visible())unlock()
+      let count=0
+      timer=setInterval(()=>{
+        count++;setLength(Math.min(count,text.length))
+        if(visible()&&text[count-1]?.trim())feedback.current?.type()
+        if(count>=text.length){clearInterval(timer);document.removeEventListener("pointerdown",gesture);document.removeEventListener("keydown",gesture)}
+      },48)
+    },300)
     motion.addEventListener("change",finish)
-    return()=>{stop();motion.removeEventListener("change",finish)}
+    return()=>{stop();motion.removeEventListener("change",finish);document.removeEventListener("pointerdown",gesture);document.removeEventListener("keydown",gesture)}
   },[text])
-  return <p className={styles.welcome}><span className={styles.srOnly}>{text}</span><span className={styles.welcomeSpace} aria-hidden="true">{text}</span><span className={styles.welcomeTyped} aria-hidden="true">{text.slice(0,length)}{length<text.length&&<span className={styles.typingCaret}/>}</span></p>
+  return <p ref={line} className={styles.welcome}><span className={styles.srOnly}>{text}</span><span className={styles.welcomeSpace} aria-hidden="true">{text}</span><span className={styles.welcomeTyped} aria-hidden="true">{text.slice(0,length)}{length<text.length&&<span className={styles.typingCaret}/>}</span></p>
 }
 function Portrait({priority=false}:{priority?:boolean}) {
   return <div className={styles.portrait}><img src="/begin/michelle-portrait.jpeg" alt="Michelle Lawson wearing white, photographed outdoors" loading={priority?"eager":"lazy"} fetchPriority={priority?"high":"auto"}/></div>
@@ -68,7 +87,7 @@ function SlideContent({slide:s}:{slide:Slide}) {
   const photo=[1,3].includes(s.n)
   const split=[4,15,16,17,19,23].includes(s.n)
   const heading=s.n===1?<h1 id="title-1">{s.title}</h1>:<h2 id={`title-${s.n}`}>{s.title}</h2>
-  if(photo)return <div className={styles.photoLayout}><div className={styles.photoCopy}>{s.n===1&&<WelcomeLine text={s.text?.[0] || ""}/>}{heading}{s.n===1&&<button type="button" className={styles.primary} aria-disabled="true" data-sound-ignore>{s.action}</button>}{s.n===3&&<><Lines slide={s}/><Callout slide={s}/></>}</div><Portrait priority={s.n===1}/></div>
+  if(photo)return <div className={styles.photoLayout}><div className={styles.photoCopy}>{s.n===1&&<WelcomeLine text={s.text?.[0] || ""}/>}{heading}{s.n===1&&<button type="button" className={styles.primary} aria-disabled="true" data-sound-ignore><svg className={styles.playIcon} width="24" height="32" viewBox="0 0 12 16" aria-hidden="true" shapeRendering="crispEdges"><path d="M2 1H4V3H6V5H8V7H10V9H8V11H6V13H4V15H2Z" fill="currentColor"/></svg><span>Press play</span></button>}{s.n===3&&<><Lines slide={s}/><Callout slide={s}/></>}</div><Portrait priority={s.n===1}/></div>
   return <div className={styles.content}>
     {heading}
     {s.brands&&<div className={styles.brands}>{s.brands.map(b=><strong key={b}>{b}</strong>)}</div>}
@@ -94,18 +113,42 @@ export default function Intro() {
 function IntroPage() {
   const [active,setActive] = useState(1)
   const [ready,setReady] = useState(false)
+  const [windowState,setWindowState]=useState<"open"|"minimized"|"closed">("open")
+  const [maximized,setMaximized]=useState(false)
+  const windowStateRef=useRef(windowState)
+  windowStateRef.current=windowState
+  const readingPosition=useRef(0)
+  const reopen=useRef<HTMLButtonElement>(null)
   const root = useRef<HTMLDivElement>(null)
   const scroller = useRef<HTMLElement>(null)
   const activeRef=useRef(1)
   useEffect(()=>setReady(true),[])
   function go(n:number) {
-    const target=document.getElementById(`scene-${n}`)
-    const panel=scroller.current
-    if(target && panel) panel.scrollTo({top:panel.scrollTop+target.getBoundingClientRect().top-panel.getBoundingClientRect().top,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})
+    const move=()=>{
+      const target=document.getElementById(`scene-${n}`),panel=scroller.current
+      if(target&&panel)panel.scrollTo({top:panel.scrollTop+target.getBoundingClientRect().top-panel.getBoundingClientRect().top,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})
+    }
+    if(windowStateRef.current!=="open"){setWindowState("open");requestAnimationFrame(move)}else move()
+  }
+  function hideWindow(close=false){
+    readingPosition.current=close?0:scroller.current?.scrollTop||0
+    if(close){setMaximized(false);setActive(1);activeRef.current=1}
+    setWindowState(close?"closed":"minimized")
+    requestAnimationFrame(()=>reopen.current?.focus())
+  }
+  function restoreWindow(){
+    setWindowState("open")
+    requestAnimationFrame(()=>{scroller.current?.scrollTo({top:readingPosition.current,behavior:"instant"});scroller.current?.focus({preventScroll:true})})
+  }
+  function toggleMaximize(){
+    const n=activeRef.current
+    setMaximized(v=>!v)
+    requestAnimationFrame(()=>go(n))
   }
   useEffect(()=>{
     let frame=0
     const update=()=>{cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{
+      if(windowStateRef.current!=="open")return
       let nearest=1, distance=Infinity
       document.querySelectorAll<HTMLElement>('[data-intro-scene]').forEach(el=>{
         const d=Math.abs(el.getBoundingClientRect().top-(scroller.current?.getBoundingClientRect().top ?? 0))
@@ -120,7 +163,7 @@ function IntroPage() {
   },[])
   useEffect(()=>{
     function keys(event:KeyboardEvent){
-      if(event.altKey || event.metaKey || event.ctrlKey || (event.target instanceof Element && event.target.closest('input,textarea,select,button,a,summary')))return
+      if(windowStateRef.current!=="open" || event.altKey || event.metaKey || event.ctrlKey || (event.target instanceof Element && event.target.closest('input,textarea,select,button,a,summary')))return
       if(['ArrowRight','PageDown','ArrowLeft','PageUp'].includes(event.key)){
         event.preventDefault();go(Math.max(1,Math.min(34,activeRef.current+(['ArrowRight','PageDown'].includes(event.key)?1:-1))))
       }
@@ -128,7 +171,7 @@ function IntroPage() {
     document.addEventListener('keydown',keys);return()=>document.removeEventListener('keydown',keys)
   },[])
   const currentChapter=chapterFor(active).id
-  return <div ref={root} className={styles.site} data-intro-desktop="true" data-intro-ready={ready} onClick={event=>{
+  return <div ref={root} className={styles.site} data-intro-desktop="true" data-maximized={maximized} data-intro-ready={ready} onClick={event=>{
       const link=(event.target as Element).closest<HTMLAnchorElement>('a[href^="#scene-"]')
       if(!link)return
       event.preventDefault();const n=Number(link.hash.replace('#scene-',''));go(n)
@@ -141,14 +184,24 @@ function IntroPage() {
       {chapters.map(ch=><a key={ch.id} href={`#scene-${ch.start}`} aria-current={ch.id===currentChapter?'location':undefined}><ExplorerIcon kind={ch.icon} size={54}/><span>{ch.label}</span></a>)}
     </aside>
     <div className={styles.desktop}>
-      <div className={styles.window}>
-        <div className={styles.titlebar}><ExplorerIcon kind="paper" size={22}/><span>working-with-michelle.exe</span><span className={styles.sceneCount}>{String(active).padStart(2,'0')} / 34</span><span className={styles.chrome} aria-hidden="true">▁ □</span></div>
+      {windowState!=="open"&&<button ref={reopen} type="button" className={styles.reopen} onClick={restoreWindow}><ExplorerIcon kind="paper" size={54}/><span>Open introduction</span></button>}
+      <div className={styles.window} hidden={windowState!=="open"}>
+        <div className={styles.titlebar} role="group" aria-label="Introduction window controls">
+          <ExplorerIcon kind="paper" size={22}/><span className={styles.windowName}>working-with-michelle.exe</span>
+          <label className={styles.sectionSelect}><span className={styles.srOnly}>Jump to section</span><select value={active} onChange={event=>go(Number(event.target.value))}>{slides.map(slide=><option key={slide.n} value={slide.n}>{String(slide.n).padStart(2,'0')} / 34 — {slide.title}</option>)}</select><span aria-hidden="true">{String(active).padStart(2,'0')} / 34 ⌄</span></label>
+          <div className={styles.windowControls}>
+            <button type="button" aria-label="Minimize introduction" data-computer-sound="minimize" onClick={()=>hideWindow()}><span aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 12h10"/></svg></span></button>
+            <button type="button" aria-label={maximized?"Restore window size":"Maximize introduction"} data-computer-sound="maximize" onClick={toggleMaximize}><span aria-hidden="true"><svg viewBox="0 0 16 16">{maximized?<path d="M5 6V3h8v8h-3M2 6h8v8H2z"/>:<path d="M3 3h10v10H3zM3 5h10"/>}</svg></span></button>
+            <button type="button" aria-label="Close introduction" data-computer-sound="close" onClick={()=>hideWindow(true)}><span aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m4 4 8 8m0-8-8 8"/></svg></span></button>
+          </div>
+        </div>
     <main ref={scroller} className={styles.scenes} tabIndex={0} aria-label="Partnership introduction">
       {slides.map(s=><section className={styles.scene} id={`scene-${s.n}`} key={s.n} data-intro-scene={s.n} aria-labelledby={`title-${s.n}`}><SlideContent slide={s}/></section>)}
     </main>
-      <div className={styles.windowFooter}><span>{chapters.find(ch=>ch.id===currentChapter)?.label} · Michelle Lawson</span><a href={`#scene-${active<34?active+1:1}`}>{active<34?'Continue ↓':'Back to the beginning ↑'}</a></div>
       </div>
     </div>
-    <footer className={styles.taskbar}><label className={styles.mobileChapters}><span className={styles.srOnly}>Jump to chapter</span><select value={currentChapter} onChange={e=>go(chapters.find(ch=>ch.id===e.target.value)!.start)}>{chapters.map(ch=><option key={ch.id} value={ch.id}>{ch.label}</option>)}</select></label><a href="/"><ExplorerIcon kind="terminal" size={24}/><span>My computer</span></a><div className={styles.progress}><span style={{width:`${active/34*100}%`}}/></div><span className={styles.current}>{active} / 34</span><button aria-label="Previous section" disabled={active===1} onClick={()=>go(active-1)}>←</button><button aria-label="Next section" disabled={active===34} onClick={()=>go(active+1)}>→</button></footer>
+    <div className={styles.bottomProgress} role="progressbar" aria-label="Introduction progress" aria-valuemin={1} aria-valuemax={34} aria-valuenow={active} aria-valuetext={`Section ${active} of 34`}>
+      {slides.map(slide=><span key={slide.n} data-complete={slide.n<=active}/>) }
+    </div>
   </div>
 }
