@@ -19,6 +19,7 @@ export function ArticleDiscussion({ articleId, initialComments, initialLikeCount
   const [error, setError] = useState("")
   const [replyTo, setReplyTo] = useState<string | null>(null)
   const [reactionPicker, setReactionPicker] = useState<string | null>(null)
+  const [signInRequest, setSignInRequest] = useState(0)
   const [report, setReport] = useState<string | null>(null)
   const [busy, setBusy] = useState<string | null>(null)
   const mutation = useRef(false)
@@ -42,10 +43,11 @@ export function ArticleDiscussion({ articleId, initialComments, initialLikeCount
   }
   function signInPrompt() {
     setNote("Sign in with your profile to reply or react.")
+    setSignInRequest(request => request + 1)
     document.getElementById("article-comment-account")?.scrollIntoView({ block: "center", behavior: "instant" })
   }
   async function react(comment: ArticleMemberComment, kind: CommentReactionKind) {
-    if (!viewer) { signInPrompt(); return }
+    if (!viewer) { setReactionPicker(comment.id); return }
     if (mutation.current) return
     mutation.current = true; setBusy(comment.id); setError("")
     const active = !comment.reactions?.find(reaction => reaction.kind === kind)?.reacted
@@ -79,7 +81,7 @@ export function ArticleDiscussion({ articleId, initialComments, initialLikeCount
         <button type="button" className={styles.primaryAction} aria-expanded={reactionPicker === comment.id} onClick={() => setReactionPicker(reactionPicker === comment.id ? null : comment.id)}>React ☺</button>
         {viewer && <details className={styles.options}><summary aria-label={`Options for ${comment.author_name}’s comment`} title="Comment options">···</summary><div><button type="button" className={styles.textButton} onClick={event => { event.currentTarget.closest("details")?.removeAttribute("open"); setReport(report === comment.id ? null : comment.id) }}>Report</button>{viewer.is_admin && <button type="button" className={styles.textButton} disabled={busy === comment.id} onClick={() => remove(comment)}>Remove</button>}</div></details>}
       </div>
-      {reactionPicker === comment.id && <div className={styles.reactionTray} role="group" aria-label={`React to ${comment.author_name}’s comment`}>{commentReactions.map(choice => <button type="button" key={choice.key} title={choice.label} aria-label={choice.label} aria-pressed={Boolean(comment.reactions?.find(reaction => reaction.kind === choice.key)?.reacted)} disabled={busy === comment.id} onClick={() => react(comment, choice.key)}>{choice.emoji}</button>)}</div>}
+      {reactionPicker === comment.id && (viewer ? <div className={styles.reactionTray} role="group" aria-label={`React to ${comment.author_name}’s comment`}>{commentReactions.map(choice => <button type="button" key={choice.key} title={choice.label} aria-label={choice.label} aria-pressed={Boolean(comment.reactions?.find(reaction => reaction.kind === choice.key)?.reacted)} disabled={busy === comment.id} onClick={() => react(comment, choice.key)}>{choice.emoji}</button>)}</div> : <p className={styles.signInHint} role="status">Sign in to save a reaction. <button type="button" className={styles.textButton} onClick={signInPrompt}>Sign in →</button></p>)}
       {replyTo === comment.id && viewer && <CommentComposer replyingTo={comment.author_name} onCancel={() => setReplyTo(null)} onSubmit={async (message, website) => { await post({ articleId, message, parentId: comment.id, website }); await load().catch(error => setError(error.message)); setReplyTo(null); setNote("Your reply is live.") }} />}
       {report === comment.id && viewer && <form className={styles.report} onSubmit={async event => {
         event.preventDefault(); const values = new FormData(event.currentTarget); if (mutation.current) return
@@ -94,7 +96,7 @@ export function ArticleDiscussion({ articleId, initialComments, initialLikeCount
   return <section className={styles.discussion} aria-labelledby="discussion-heading">
     <div className={styles.header}><h2 id="discussion-heading">What are you thinking?</h2><ArticleLikeButton articleId={articleId} initialCount={initialLikeCount} /></div>
     <div className={styles.layout}><div className={styles.account} id="article-comment-account">
-      <MemberAccount variant="discussion" onChange={next => { setViewer(next); load().catch(error => setError(error.message)) }} />
+      <MemberAccount variant="discussion" signInRequest={signInRequest} onChange={next => { setViewer(next); load().catch(error => setError(error.message)) }} />
       {viewer && <CommentComposer onSubmit={async (message, website) => { await post({ articleId, message, website }); await load().catch(error => setError(error.message)); setNote("Your comment is live.") }} />}
       {note && <p role="status" className={styles.note}>{note}</p>}
     </div><div className={styles.comments} aria-busy={loading}><h3 className={styles.count}>{loading ? "Opening the conversation…" : `${count} ${count === 1 ? "comment" : "comments"}`}</h3>

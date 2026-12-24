@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { stegaClean } from "@sanity/client/stega";
 import { PortableArticle } from "@/components/learn/portable-article";
+import { linkCurriculumBooks } from "@/lib/curriculum-books";
 import { ArticleDiscussion } from "@/components/learn/article-discussion";
 import { LearnMasthead } from "@/components/learn/learn-masthead";
 import { NewsletterSignup } from "@/components/learn/newsletter-signup";
@@ -231,7 +232,7 @@ export default async function ArticlePage({ params }: PageProps) {
               </aside>
             )}
             {article.body?.length ? (
-              <PortableArticle value={article.body} />
+              <PortableArticle value={slug === "symbolic-systems-curriculum" ? linkCurriculumBooks(article.body) : article.body} />
             ) : null}
 
             {!!article.resources?.length && (

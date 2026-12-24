@@ -30,6 +30,7 @@
 .reactionTray button{width:34px;height:34px;font-size:22px;transition:transform 120ms}
 .reactionTray button:hover{transform:translateY(-2px);background:var(--learn-soft)}
 .reactionTray button[aria-pressed=true]{background:var(--learn-soft)}
+.signInHint{margin:4px 0 0 36px;font:13px/1.5 Arial,sans-serif;color:var(--learn-muted)}.signInHint button{font-weight:700;text-decoration:underline}
 .composer{margin-top:8px;min-width:0}.comment>.composer{margin:6px 0 0 36px}
 .label{display:block;font:600 12px/1.5 Arial,sans-serif}
 .field{display:block;width:100%;margin:0;border:1px solid var(--learn-faint);background:transparent;padding:9px 10px;resize:vertical;font:16px/1.5 Arial,sans-serif;color:var(--learn-ink);min-width:0;min-height:64px;max-height:240px;overflow-y:auto}

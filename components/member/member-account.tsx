@@ -6,7 +6,7 @@ import { AvatarEditor } from "./avatar-editor"
 import { MemberAvatar } from "./member-avatar"
 import styles from "./member.module.css"
 
-export function MemberAccount({ viewer: suppliedViewer, onChange, compact = false, variant = "default" }: { viewer?: FeedbackViewer | null; onChange?: (viewer: FeedbackViewer | null) => void; compact?: boolean; variant?: "default" | "builder-card" | "discussion" }) {
+export function MemberAccount({ viewer: suppliedViewer, onChange, compact = false, variant = "default", signInRequest = 0 }: { viewer?: FeedbackViewer | null; onChange?: (viewer: FeedbackViewer | null) => void; compact?: boolean; variant?: "default" | "builder-card" | "discussion"; signInRequest?: number }) {
   const [viewer, setViewer] = useState<FeedbackViewer | null>(suppliedViewer || null)
   const [editor, setEditor] = useState(false)
   const [signin, setSignin] = useState(false)
@@ -15,6 +15,7 @@ export function MemberAccount({ viewer: suppliedViewer, onChange, compact = fals
   const [loading, setLoading] = useState(suppliedViewer === undefined)
   const [error, setError] = useState("")
   const [note, setNote] = useState("")
+  useEffect(() => { if (signInRequest > 0) setSignin(true) }, [signInRequest])
   function changed(next: FeedbackViewer | null) { setViewer(next); onChange?.(next) }
   useEffect(() => {
     if (suppliedViewer !== undefined) { setViewer(suppliedViewer); return }

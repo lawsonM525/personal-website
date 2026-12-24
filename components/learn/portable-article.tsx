@@ -60,12 +60,14 @@ const components: PortableTextComponents = {
       const href =
         typeof value?.href === "string" ? stegaClean(value.href) : "#";
       const external = href.startsWith("http");
+      const affiliate = value?.affiliate === true;
       return (
         <a
           href={href}
           target={stegaClean(value?.blank) || external ? "_blank" : undefined}
-          rel={external ? "noreferrer" : undefined}
-          className="font-semibold decoration-2 underline underline-offset-4 hover:bg-[#d7ff45] hover:text-black"
+          rel={affiliate ? "sponsored noopener noreferrer" : external ? "noreferrer" : undefined}
+          title={affiliate ? "View the physical book on Amazon (affiliate link)" : undefined}
+          className="text-inherit font-semibold decoration-2 underline underline-offset-4 hover:bg-[#d7ff45] hover:text-black focus-visible:bg-[#d7ff45] focus-visible:text-black"
         >
           {children}
         </a>
