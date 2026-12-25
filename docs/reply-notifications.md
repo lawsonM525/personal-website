@@ -19,7 +19,7 @@ Provider acceptance is not proof of inbox delivery. Production activation still 
 ## Server-only settings
 
 - `RESEND_API_KEY`: sending-only key restricted to the verified website notification domain.
-- `REPLY_NOTIFICATION_FROM`: `Michelle's Computer <replies@notify.michellescomputer.com>`.
+- `REPLY_NOTIFICATION_FROM`: `Michelle's Computer <replies@mail.michellescomputer.com>`.
 - `SUPABASE_SERVICE_ROLE_KEY`: server-only key for the website's Supabase project, never a `NEXT_PUBLIC_` variable.
 - `CRON_SECRET`: random secret for the scheduled delivery endpoint.
 - `REPLY_NOTIFICATIONS_ENABLED=true`: set only after sender setup. Defaults to disabled.
@@ -30,7 +30,7 @@ Use only the website Supabase project `mhjxejxkdxuwypddgcxl`. Future U is a sepa
 
 Migration `202612240001_reply_notifications.sql` was applied in isolation and the empty queue was verified. The remote database's older migrations are not recorded in CLI history, even though their tables exist. Do not push the entire migration directory blindly. The isolated migration staging directory used for this release is `/tmp/mc-reply-migration`.
 
-Production has the server-only database key and cron secret. Resend sender/key and the enabled flag are pending the selected Resend account and domain verification. Do not announce notifications as active before that final delivery check.
+Production has the server-only database key and cron secret. The website uses the dedicated `mail.michellescomputer.com` sender in the signed-in Resend team. DNS records have been added; verification, the restricted sending key and delivered tests are the remaining activation gates. Do not announce notifications as active before that final delivery check.
 
 ## Validation
 

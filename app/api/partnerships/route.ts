@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { feedbackRpc } from "@/lib/feedback/server";
 import { feedbackRequestOrigin } from "@/lib/feedback/request-origin";
+import { sendPartnershipNotification } from "@/lib/partnership-notification";
+
+export const maxDuration = 30;
 
 const shortText = z
   .string()
@@ -73,7 +76,17 @@ export async function POST(request: NextRequest) {
         p_budget: budget,
       },
     );
-    return reply(saved === true ? 201 : saved === false ? 429 : 503);
+    if (saved !== true) return reply(saved === false ? 429 : 503);
+    // Store the inquiry first, then wait for the team email to be accepted.
+    // On a transient email failure, the form retains the same request ID so a
+    // retry can notify the team without inserting another inquiry.
+    try {
+      await sendPartnershipNotification(parsed.data);
+    } catch {
+      console.error("partnership_notification_failed", { inquiryId: id });
+      return reply(503);
+    }
+    return reply(201);
   } catch {
     return reply(503);
   }
