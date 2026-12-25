@@ -3,6 +3,7 @@ import { useEffect, useState } from "react"
 import type { FeedbackViewer } from "@/lib/feedback"
 import { memberReturnPath, type AvatarConfig } from "@/lib/member/avatar"
 import { AvatarEditor } from "./avatar-editor"
+import { ReplyEmailPreference } from "./reply-email-preference"
 import { MemberAvatar } from "./member-avatar"
 import styles from "./member.module.css"
 
@@ -34,10 +35,11 @@ export function MemberAccount({ viewer: suppliedViewer, onChange, compact = fals
     {signin && !viewer && <form className={styles.signin} onSubmit={async event => {
       event.preventDefault(); setBusy(true); setError(""); const form = new FormData(event.currentTarget)
       try {
-        const response = await fetch("/api/feedback", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "signin", name: form.get("name"), email: form.get("email"), returnTo: memberReturnPath(window.location.pathname) }) })
+        const response = await fetch("/api/feedback", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "signin", name: form.get("name"), email: form.get("email"), returnTo: memberReturnPath(window.location.pathname + window.location.search + window.location.hash) }) })
         const data = await response.json(); if (!response.ok) throw new Error(data.error || "That sign-in link couldn’t send."); setSent(true)
       } catch (error) { setError(error instanceof Error ? error.message : "That sign-in link couldn’t send.") } finally { setBusy(false) }
     }}><p>One profile for your comments, reviews, and projects. Your email stays private.</p><label>Public name<input name="name" required minLength={2} maxLength={60} autoComplete="nickname" /></label><label>Email<input name="email" type="email" required maxLength={254} autoComplete="email" /></label><button type="submit" disabled={busy}>{busy ? "Sending…" : sent ? "Send another link" : "Email me a sign-in link"}</button>{sent && <p role="status">Check your inbox. Open the sign-in link in this browser, and you’ll come back here.</p>}<small>No password to remember.</small></form>}
+    {viewer && <ReplyEmailPreference key={viewer.id} />}
     {editor && viewer && <AvatarEditor viewer={viewer} onClose={() => setEditor(false)} onSave={save} />}
     {note && <p className={styles.note} role="status">{note}</p>}{error && <p role="alert" className={styles.error}>{error}</p>}
   </div>

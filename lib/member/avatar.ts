@@ -50,7 +50,11 @@ export function randomAvatar(style: AvatarStyle = "illustrated", random = Math.r
   return avatarSchema.parse({ ...choices, glasses: random() < .3 ? pick(options.glasses.slice(1)) : "none", beard: "none", ...(style === "illustrated" ? { version: 2, style, hairAccessories: "none", freckles: random() < .25 ? "yes" : "none" } : { version: 1, hat: "none", accessories: random() < .3 ? pick(avatarChoices.accessories.slice(1)) : "none" }) })
 }
 export function memberReturnPath(value: unknown): string {
-  if (typeof value !== "string" || value.length > 500 || /[\\\r\n]/.test(value)) return "/feedback"
-  if (value === "/feedback" || /^\/learn\/[a-z0-9-]+$/.test(value)) return value
+  if (typeof value !== "string" || value.length > 500 || /[\\\r\n]/.test(value) || !value.startsWith("/") || value.startsWith("//")) return "/feedback"
+  const url = new URL(value, "https://michellescomputer.com")
+  url.searchParams.delete("signin")
+  const suffix = url.search + url.hash
+  if (url.pathname === "/feedback" && /^(\?project=[a-f0-9-]{36})?$/.test(suffix)) return url.pathname + suffix
+  if (/^\/learn\/[a-z0-9-]+$/.test(url.pathname) && /^(#comment-[a-f0-9-]{36})?$/.test(suffix)) return url.pathname + suffix
   return "/feedback"
 }

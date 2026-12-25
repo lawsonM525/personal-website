@@ -36,6 +36,10 @@ export function ArticleDiscussion({ articleId, initialComments, initialLikeCount
     if (new URLSearchParams(window.location.search).get("signin") === "expired") setError("That sign-in link expired or opened in a different browser. Request another one below.")
     return () => controller.abort()
   }, [load])
+  useEffect(() => {
+    if (loading || !/^#comment-[a-f0-9-]{36}$/.test(window.location.hash)) return
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ block: "center" })
+  }, [loading])
   async function post(body: Record<string, unknown>) {
     const response = await fetch("/api/learn/comments", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
     const data = await response.json()

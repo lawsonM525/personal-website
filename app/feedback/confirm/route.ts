@@ -22,7 +22,10 @@ export async function GET(request: NextRequest) {
   }
   const origin = feedbackRequestOrigin(request.headers.get("host"), process.env.NODE_ENV === "production")
   const returnTo = memberReturnPath(request.cookies.get("mc-feedback-return")?.value)
-  const response = NextResponse.redirect(new URL(`${returnTo}?signin=${success ? "success" : "expired"}${returnTo.startsWith("/learn/") ? "#discussion-heading" : ""}`, origin), 303)
+  const destination = new URL(returnTo, origin)
+  destination.searchParams.set("signin", success ? "success" : "expired")
+  if (!destination.hash && returnTo.startsWith("/learn/")) destination.hash = "discussion-heading"
+  const response = NextResponse.redirect(destination, 303)
   response.headers.set("Cache-Control", "private, no-store")
   response.headers.set("Referrer-Policy", "no-referrer")
   if (success && session) feedbackSessionCookies(response, { ...session, refreshed: true })

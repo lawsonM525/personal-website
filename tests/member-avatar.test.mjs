@@ -29,3 +29,11 @@ test('email callbacks only return to the exchange or a local article',()=>{
  assert.equal(memberReturnPath('/feedback'),'/feedback')
  for(const value of ['https://evil.example','//evil.example','/learn/../evil','/learn/%2f%2fevil','/learn/a?next=https://evil.example','/learn/a\\evil','/learn/a\n',null]) assert.equal(memberReturnPath(value),'/feedback')
 })
+
+test('reply notification destinations survive sign-in without permitting arbitrary redirects',()=>{
+ const id='55555555-5555-4555-8555-555555555555'
+ for(const path of ['/learn/an-article#comment-'+id,'/feedback?project='+id]) assert.equal(memberReturnPath(path),path)
+ assert.equal(memberReturnPath('/feedback?project='+id+'&signin=success'),'/feedback?project='+id)
+ assert.equal(memberReturnPath('/learn/an-article?signin=success#comment-'+id),'/learn/an-article#comment-'+id)
+ for(const path of ['/learn/a?next=https://evil.example','/feedback?project=not-a-uuid','//evil.example/feedback','/feedback#arbitrary']) assert.equal(memberReturnPath(path),'/feedback')
+})

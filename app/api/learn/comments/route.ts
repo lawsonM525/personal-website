@@ -1,11 +1,13 @@
-import { NextRequest } from "next/server"
+import { after, NextRequest } from "next/server"
 import { z } from "zod"
 import { defineQuery } from "next-sanity"
 import { sanityClient } from "@/sanity/lib/client"
 import { feedbackRequestOrigin } from "@/lib/feedback/request-origin"
 import { articleCommentSchema, articleReactionSchema } from "@/lib/learn-discussion"
 import { FeedbackError, feedbackIsOpen, feedbackResponse, feedbackRpc, feedbackSession, type FeedbackSession } from "@/lib/feedback/server"
+import { deliverReplyEmailsSafely } from "@/lib/notifications/server"
 export const dynamic = "force-dynamic"
+export const maxDuration = 60
 const publishedArticle = defineQuery(`*[_type == "article" && _id == $articleId && !(_id in path("drafts.**"))][0]{title,"slug":slug.current}`)
 const articleId = z.string().regex(/^[a-zA-Z0-9_.-]{1,200}$/)
 function failure(error: unknown, session?: FeedbackSession | null) { return feedbackResponse({ error: error instanceof FeedbackError ? error.message : "The conversation couldn’t connect. Try again." }, error instanceof FeedbackError ? error.status : 503, session) }
@@ -46,6 +48,7 @@ export async function POST(request: NextRequest) {
     const article = await sanityClient.fetch<{ title: string; slug: string } | null>(publishedArticle, { articleId: parsed.data.articleId })
     if (!article) throw new FeedbackError(404, "Article not found.")
     await feedbackRpc("learn_post", session.access_token, { p_article_id: parsed.data.articleId, p_article_title: article.title, p_article_slug: article.slug, p_body: parsed.data.message, p_parent_id: parsed.data.parentId || null, p_gif_id: parsed.data.gifId || null })
+    after(deliverReplyEmailsSafely)
     return feedbackResponse({ ok: true }, 200, session)
   } catch (error) { return failure(error, session) }
 }

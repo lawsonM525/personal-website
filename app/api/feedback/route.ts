@@ -1,4 +1,4 @@
-import { NextRequest } from "next/server"
+import { after, NextRequest } from "next/server"
 import { z } from "zod"
 import { feedbackProjectSchema, feedbackReviewSchema, feedbackSummarySchema, feedbackCommentSchema, type FeedbackBoard, type FeedbackViewer } from "@/lib/feedback"
 import { FeedbackError, feedbackIsOpen, feedbackResponse, feedbackRpc, feedbackSession, supabaseFeedback, type FeedbackSession } from "@/lib/feedback/server"
@@ -6,7 +6,10 @@ import { feedbackPkce } from "@/lib/feedback/pkce"
 import { feedbackRequestOrigin } from "@/lib/feedback/request-origin"
 import { memberReturnPath } from "@/lib/member/avatar"
 
+import { deliverReplyEmailsSafely } from "@/lib/notifications/server"
+
 export const dynamic = "force-dynamic"
+export const maxDuration = 60
 const uuid = z.string().uuid()
 const name = z.string().trim().min(2).max(60)
 const email = z.string().trim().email().max(254)
@@ -103,6 +106,7 @@ export async function POST(request: NextRequest) {
       }
       default: throw new FeedbackError(400, "Choose an action from the feedback exchange.")
     }
+    if (body.action === "comment" || body.action === "review") after(deliverReplyEmailsSafely)
     return feedbackResponse({ ok: true, result }, 200, session)
   } catch (error) { return failure(error, session) }
 }
