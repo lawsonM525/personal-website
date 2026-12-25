@@ -14,7 +14,7 @@ Database triggers enqueue events in the same transaction as the reply. The reque
 
 Claims have a five-minute lease and unique lease ID. Concurrent workers cannot claim the same live lease, and an expired worker cannot acknowledge a replacement lease. Provider requests use a stable event-based idempotency key and payload. Retries stop after six attempts or 20 hours, inside Resend's 24-hour idempotency window. Sent jobs are never reclaimed. A crash after provider acceptance can be retried with the same key. Hidden content and changed preferences are checked again before claiming.
 
-Provider acceptance is not proof of inbox delivery. Production activation still needs a verified sender, a Resend key and a delivered test.
+Provider acceptance is not proof of inbox delivery. The shared production sender was verified with an inquiry email confirmed in the team Gmail inbox on 2026-12-24 (Pacific time).
 
 ## Server-only settings
 
@@ -30,7 +30,7 @@ Use only the website Supabase project `mhjxejxkdxuwypddgcxl`. Future U is a sepa
 
 Migration `202612240001_reply_notifications.sql` was applied in isolation and the empty queue was verified. The remote database's older migrations are not recorded in CLI history, even though their tables exist. Do not push the entire migration directory blindly. The isolated migration staging directory used for this release is `/tmp/mc-reply-migration`.
 
-Production has the server-only database key and cron secret. The website uses the dedicated `mail.michellescomputer.com` sender in the signed-in Resend team. DNS records have been added; verification, the restricted sending key and delivered tests are the remaining activation gates. Do not announce notifications as active before that final delivery check.
+Production has the database key, cron secret, a sending-only Resend key restricted to `mail.michellescomputer.com`, and `REPLY_NOTIFICATIONS_ENABLED=true`. The domain is verified. Deployment `dpl_3x3v7cmquqSKjdh6DPzv2V8CVBo2` is live; the authenticated delivery endpoint returned HTTP 200 with `enabled: true` and no pending jobs. Direct-reply recipient selection and retries passed the Postgres integration tests. The shared sender delivered the live inquiry test to the team inbox; no synthetic replies were published to members for testing.
 
 ## Validation
 
