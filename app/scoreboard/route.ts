@@ -1,3 +1,4 @@
+import { readFeed } from './feed'
 import { createDecipheriv, createHash, createHmac, timingSafeEqual } from 'node:crypto'
 import { gunzipSync } from 'node:zlib'
 import snapshot from './team.enc.json'
@@ -77,9 +78,13 @@ export async function GET(request:Request) {
   const found=(request.headers.get('cookie')||'').match(/(?:^|;\s*)__Secure-mcScore=(\d{13})\.([0-9a-f]{64})(?:;|$)/)
   if(!found || Number(found[1])<=Date.now() || !equal(cfg.sign(found[1]),found[2])) return login()
   try {
-    const decipher=createDecipheriv('aes-256-gcm',cfg.key,Buffer.from(snapshot.iv,'base64'))
+    const contentKey=Buffer.from(process.env.SCOREBOARD_CONTENT_KEY||'','base64')
+    const decipher=createDecipheriv('aes-256-gcm',contentKey,Buffer.from(snapshot.iv,'base64'))
     decipher.setAuthTag(Buffer.from(snapshot.tag,'base64'))
-    const page=gunzipSync(Buffer.concat([decipher.update(Buffer.from(snapshot.data,'base64')),decipher.final()])).toString('utf8')
+    let page=gunzipSync(Buffer.concat([decipher.update(Buffer.from(snapshot.data,'base64')),decipher.final()])).toString('utf8')
+    const data = await readFeed().catch(()=>null)
+    const payload = JSON.stringify(data || {unavailable:true}).replace(/</g,'\\u003c')
+    page=page.replace(/(<script id="tracking" type="application\/json">)[^<]*(<\/script>)/,(_,a,b)=>a+payload+b)
     const script=page.match(/<script>([\s\S]*?)<\/script>/)?.[1]
     if(!script || !page.includes('Team edition') || page.includes('function sales('))return unavailable()
     return new Response(page,{headers:{...headers,
