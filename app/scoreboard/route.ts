@@ -1,3 +1,4 @@
+import { withPostControls } from './presentation'
 import { readFeed } from './feed'
 import { createDecipheriv, createHash, createHmac, timingSafeEqual } from 'node:crypto'
 import { gunzipSync } from 'node:zlib'
@@ -82,6 +83,7 @@ export async function GET(request:Request) {
     const decipher=createDecipheriv('aes-256-gcm',contentKey,Buffer.from(snapshot.iv,'base64'))
     decipher.setAuthTag(Buffer.from(snapshot.tag,'base64'))
     let page=gunzipSync(Buffer.concat([decipher.update(Buffer.from(snapshot.data,'base64')),decipher.final()])).toString('utf8')
+    page = withPostControls(page)
     const data = await readFeed().catch(()=>null)
     const payload = JSON.stringify(data || {unavailable:true}).replace(/</g,'\\u003c')
     page=page.replace(/(<script id="tracking" type="application\/json">)[^<]*(<\/script>)/,(_,a,b)=>a+payload+b)
