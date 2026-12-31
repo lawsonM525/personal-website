@@ -1,4 +1,3 @@
-import { withPostControls } from './presentation'
 import { readFeed } from './feed'
 import { createDecipheriv, createHash, createHmac, timingSafeEqual } from 'node:crypto'
 import { gunzipSync } from 'node:zlib'
@@ -14,7 +13,7 @@ const headers = {
   'X-Robots-Tag': 'noindex, nofollow, noarchive',
   'Referrer-Policy': 'no-referrer',
   'X-Frame-Options': 'DENY',
-  'Content-Security-Policy': "default-src 'none'; font-src 'self' data:; img-src data:; style-src 'unsafe-inline'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'"
+  'Content-Security-Policy': "default-src 'none'; font-src 'self' data:; img-src 'self' data:; style-src 'unsafe-inline'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'"
 }
 const hash = (s: string) => createHash('sha256').update(s).digest()
 const equal = (a: string, b: string) => timingSafeEqual(hash(a),hash(b))
@@ -34,7 +33,7 @@ function login(status=200) {
 <title>Team scoreboard · Michelle’s Computer</title>
 <style>
 @font-face{font-family:Mouse;src:url('/brand-work/mouse-memoirs.woff2') format('woff2');font-display:swap}
-*{box-sizing:border-box}body{margin:0;background:#0e0d11;color:#fff;font:16px system-ui,sans-serif;min-height:100svh;display:grid;place-items:center}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(#02102c9c,#050d1bd9),url('/homepage/denim-wallpaper-d.webp') center top/750px repeat #071731;color:#fff;font:16px system-ui,sans-serif;min-height:100svh;display:grid;place-items:center}
 main{width:min(88vw,395px);padding:40px 0}header{display:flex;align-items:center;gap:12px;font-weight:700}
 i{display:grid;place-items:center;color:#111;background:#ff80ca;border-radius:10px;font:bold 22px system-ui;width:40px;height:40px;transform:rotate(-7deg)}
 h1{margin:32px 0;font:clamp(60px,14vw,84px)/.95 Mouse,system-ui;letter-spacing:-1px}span{color:#ff80ca}
@@ -79,11 +78,10 @@ export async function GET(request:Request) {
   const found=(request.headers.get('cookie')||'').match(/(?:^|;\s*)__Secure-mcScore=(\d{13})\.([0-9a-f]{64})(?:;|$)/)
   if(!found || Number(found[1])<=Date.now() || !equal(cfg.sign(found[1]),found[2])) return login()
   try {
-    const contentKey=Buffer.from(process.env.SCOREBOARD_CONTENT_KEY||'','base64')
+    const contentKey=Buffer.from(process.env.SCOREBOARD_DESK_CONTENT_KEY||'','base64')
     const decipher=createDecipheriv('aes-256-gcm',contentKey,Buffer.from(snapshot.iv,'base64'))
     decipher.setAuthTag(Buffer.from(snapshot.tag,'base64'))
     let page=gunzipSync(Buffer.concat([decipher.update(Buffer.from(snapshot.data,'base64')),decipher.final()])).toString('utf8')
-    page = withPostControls(page)
     const data = await readFeed().catch(()=>null)
     const payload = JSON.stringify(data || {unavailable:true}).replace(/</g,'\\u003c')
     page=page.replace(/(<script id="tracking" type="application\/json">)[^<]*(<\/script>)/,(_,a,b)=>a+payload+b)
